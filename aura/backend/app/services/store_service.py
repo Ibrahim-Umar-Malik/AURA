@@ -215,6 +215,13 @@ async def search_products(message: str, limit: int = 3) -> tuple[list[dict], dic
                            ids=[p["id"] for p in products])
     for p in products:
         p["variants"] = [v for v in variants if v["product_id"] == p["id"]]
+    # Asked for a colour: keep only products that come in it (if any do), so a card never shows a
+    # colour the product doesn't have.
+    if wanted_color:
+        in_color = [p for p in products if any(v["color"] == wanted_color for v in p["variants"])]
+        products = in_color or products
+        if not in_color:
+            wanted_color = None
     return products, {"color": wanted_color, "size": wanted_size}
 
 

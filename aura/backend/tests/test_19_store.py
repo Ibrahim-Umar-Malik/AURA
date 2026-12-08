@@ -430,3 +430,14 @@ def test_return_reasons(actual):
     store_list = re.findall(r'"([^"]+)"', re.search(r"RETURN_REASONS = \[(.*?)\]", pol, re.S).group(1))
     actual(f"AURA={RETURN_REASONS}; store={store_list}")
     assert RETURN_REASONS == store_list
+
+
+@needs_pg
+@case("TC-STO-10", M, "A colour request only shows products that come in that colour",
+      input='"puffer jacket in olive, size L"', expected="every returned product has an Olive variant")
+def test_color_filter(store_db, actual):
+    from app.services import store_service as s
+    products, wanted = run(s.search_products("Do you have the puffer jacket in olive, size L?"))
+    actual([(p["name"], sorted({v["color"] for v in p["variants"]})) for p in products])
+    assert products and wanted["color"] == "Olive"
+    assert all(any(v["color"] == "Olive" for v in p["variants"]) for p in products)
