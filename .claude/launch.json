@@ -1,0 +1,58 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aura-backend",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d aura\\backend && python -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8001"
+      ],
+      "port": 8001
+    },
+    {
+      "name": "aura-backend-pg",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "scripts/backend_pg.py"
+      ],
+      "port": 8001
+    },
+    {
+      "name": "aura-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "aura/frontend",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "aura-store-db",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "aura/store",
+        "run",
+        "db:local"
+      ],
+      "port": 5433
+    },
+    {
+      "name": "aura-store",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "aura/store",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3002"
+      ],
+      "port": 3002
+    }
+  ]
+}

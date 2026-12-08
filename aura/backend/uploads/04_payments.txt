@@ -1,0 +1,30 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Payments and Pricing
+Last Updated: December 2026
+====================================================
+
+PAYMENT METHODS
+---------------
+AURA Wear accepts cash on delivery (COD) only. The customer pays the rider in cash when the order arrives. Card payments, bank transfers, mobile wallets (JazzCash, Easypaisa) and buy-now-pay-later instalments are not available.
+
+AURA Wear is a demo store built for a university final-year project: no online payments are taken.
+
+CASH ON DELIVERY LIMIT
+----------------------
+Cash on delivery is available for orders up to Rs. 50,000. Orders above Rs. 50,000 can't be placed; split them into smaller orders.
+
+PRICES
+------
+All prices are in Pakistani rupees and include taxes. The total shown at checkout (items plus delivery) is the amount to pay the rider. Prices can change, but an order already placed keeps the price shown at checkout.
+
+SALE ITEMS
+----------
+Sale prices are shown in red with the original price crossed out. Sale items are on the Sale page. Sale items can be returned like other items unless they are marked "Final sale".
+
+PROMO CODES AND VOUCHERS
+------------------------
+AURA Wear doesn't have promo codes, vouchers, gift cards or loyalty points at the moment. Discounts are applied automatically to sale items; there is nothing to enter at checkout.
+
+REFUNDS FOR COD ORDERS
+----------------------
+Because orders are paid in cash, refunds for approved returns are sent by bank transfer within 5 to 7 business days of approval. A cancelled order is never charged.

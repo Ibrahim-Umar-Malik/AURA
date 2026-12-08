@@ -1,0 +1,46 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Orders and Order Tracking
+Last Updated: December 2026
+====================================================
+
+PLACING AN ORDER
+----------------
+Customers browse the AURA Wear website, choose a colour and size on the product page, add items to the bag and go to Checkout. At checkout they enter their name, email, mobile number, city and street address, choose a delivery option and place the order. Payment is cash on delivery.
+
+Customers can check out as a guest or with an AURA Wear account. With an account, orders appear under My Account and AURA, the support assistant, can look them up in the chat.
+
+After placing an order the customer sees a confirmation page with their order number. Order numbers look like ORD-2026-000123.
+
+ORDER STATUS DEFINITIONS
+------------------------
+- Pending: Order received and waiting to be confirmed.
+- Confirmed: Order accepted by the store.
+- Processing: Order being packed at the warehouse.
+- Dispatched: Order handed to the courier partner; a courier name and tracking number are added.
+- Out for Delivery: Order with the delivery rider, expected the same day.
+- Delivered: Order delivered.
+- Cancelled: Order cancelled before dispatch.
+- Return Requested: The customer has started a return for an item in the order.
+
+TRACKING AN ORDER
+-----------------
+There are three ways to track an order:
+1. Signed-in customers: My Account > the order. The order page shows the progress bar, the courier and tracking number, and the full history.
+2. Anyone: the Track your order page (link in the menu and footer). Enter the order number and the mobile number used at checkout.
+3. Ask AURA in the chat while signed in; AURA shows the order status and tracking number.
+
+A tracking number appears once the order is Dispatched. If tracking has not changed for more than 48 hours, the customer should contact support with the order number.
+
+CANCELLING AN ORDER
+-------------------
+Orders can be cancelled within 2 hours of being placed while they are still Pending or Confirmed. Signed-in customers go to My Account, open the order and click Cancel order. Guests should ask AURA to connect them to a person, with the order number.
+
+Once an order is Processing or Dispatched it can no longer be cancelled; the customer can return items after delivery instead. Because payment is cash on delivery, a cancelled order is never charged.
+
+CHANGING AN ORDER
+-----------------
+Items, sizes and colours can't be changed after an order is placed. If the order is still within the 2-hour cancellation window, cancel it and place a new order. To correct a delivery address before dispatch, ask AURA to connect you to a support specialist as soon as possible with the order number; this isn't guaranteed once the order is Processing.
+
+MISSING OR WRONG ITEMS
+----------------------
+If a parcel arrives with an item missing or the wrong item, the customer can return the item as "Wrong item received" or "Incomplete order" within 7 days of delivery (My Account > the order > Return this item, or in the chat with AURA), or ask for a support specialist.

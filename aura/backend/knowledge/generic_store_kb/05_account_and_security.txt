@@ -1,0 +1,53 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Account and Security
+Last Updated: May 2026
+====================================================
+
+CREATING AN ACCOUNT
+-------------------
+Customers can sign up with an email address or a Pakistani mobile number. Mobile numbers are verified by OTP during sign-up. Customers can also sign up with Google. Only one account per person is allowed; duplicate accounts may be suspended.
+
+Guest checkout is available, but guests cannot track orders from My Orders, earn loyalty points, or use the Store Wallet. A guest can convert to a full account later using the same email or phone number, and past guest orders will be linked automatically.
+
+LOGGING IN AND PASSWORD RESET
+-----------------------------
+- To reset a password, click Forgot Password on the login page and enter the registered email or phone number. A reset link (email) or OTP (SMS) is sent.
+- The reset link is valid for 15 minutes. The OTP is valid for 5 minutes.
+- Passwords must be at least 8 characters and include a letter and a number.
+- After 5 failed login attempts, the account is locked for 30 minutes as a security measure. The customer can wait or reset their password to unlock it immediately.
+
+TWO-FACTOR AUTHENTICATION (2FA)
+-------------------------------
+Customers can enable 2FA under My Account > Security > Two-Factor Authentication. When enabled, an SMS OTP is required on every login from a new device. 2FA is strongly recommended for accounts with a saved card or Store Wallet balance.
+
+UPDATING PROFILE DETAILS
+------------------------
+- Name, email, and saved addresses: My Account > Profile.
+- Phone number: My Account > Profile > Edit Phone Number. Both the existing and the new number must be verified by OTP. If the customer no longer has access to the old number, they must contact support and verify their identity with their registered email and details of a recent order.
+- Up to 10 delivery addresses can be saved.
+
+SUSPICIOUS ACTIVITY AND HACKED ACCOUNTS
+---------------------------------------
+If a customer notices orders they did not place, a changed password, or unknown devices:
+1. Reset the password immediately and enable 2FA.
+2. Review active sessions under My Account > Security > Devices and log out of unknown devices.
+3. Contact support right away. Support can freeze the account, cancel unauthorised orders that have not been dispatched, and temporarily block Store Wallet use while the case is investigated.
+
+Unauthorised-order investigations are completed within 3 business days. Confirmed unauthorised charges are refunded to the original payment method.
+
+PHISHING AND SCAMS
+------------------
+We will never ask for a password, OTP, card PIN, or CVV by phone, SMS, WhatsApp, or email. We never ask customers to pay extra delivery charges through personal JazzCash or Easypaisa accounts. Official emails come only from the @store.com domain. Customers should report suspicious messages to security@store.com.
+
+ACCOUNT DELETION
+----------------
+Customers can request permanent deletion under My Account > Privacy > Delete Account.
+- Deletion is completed after a 14-day grace period. Logging in during this period cancels the request.
+- Accounts with active orders, open returns, or pending refunds cannot be deleted until those are completed.
+- Remaining Store Wallet balance is refunded to a bank account provided by the customer.
+- Unused loyalty points and vouchers are forfeited.
+- Order invoices are retained for 5 years as required by tax law, even after deletion.
+
+PERSONAL DATA AND PRIVACY
+-------------------------
+Customers can download a copy of their personal data under My Account > Privacy > Download My Data; the file is emailed within 48 hours. Marketing emails and SMS can be turned off under My Account > Notifications. Order and delivery updates cannot be turned off, as they are needed to fulfil orders.

@@ -1,0 +1,65 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Orders and Order Management
+Last Updated: May 2026
+====================================================
+
+PLACING AN ORDER
+----------------
+Customers can place orders by browsing the website, adding items to the cart, and proceeding to checkout. During checkout, customers must provide a valid shipping address, select a delivery method, and complete payment. An order confirmation email is sent automatically within 5 minutes of a successful order. If a confirmation email is not received within 30 minutes, the customer should check their spam folder or contact support.
+
+Orders can be placed 24 hours a day, 7 days a week. Customer service is available Monday to Saturday, 9 AM to 9 PM to assist with any order-related queries.
+
+MODIFYING AN ORDER
+------------------
+Orders can be modified within 1 hour of being placed, provided the order has not yet moved to the "Processing" status. Modifications that can be made include:
+- Changing the delivery address (same city only after 30 minutes)
+- Updating the quantity of an item
+- Removing an item from the order
+- Changing the color or size of an item (subject to availability)
+
+To modify an order, the customer must contact support immediately via live chat or call the helpline. Modifications cannot be made to orders that are already packed, dispatched, or out for delivery.
+
+CANCELLING AN ORDER
+-------------------
+Customers can cancel their order within 2 hours of placing it if the order is still in "Pending" or "Confirmed" status. Once an order moves to "Processing" or "Dispatched," it cannot be cancelled and the customer must wait for delivery and then initiate a return.
+
+To cancel, the customer can go to My Orders, select the order, and click Cancel Order. Alternatively, they can contact customer support with their order ID. Cancellation refunds are processed within 3 to 5 business days to the original payment method.
+
+ORDER STATUS DEFINITIONS
+------------------------
+- Pending: Order received, payment under verification.
+- Confirmed: Payment verified, order accepted by the system.
+- Processing: Order being packed at the warehouse.
+- Dispatched: Order handed to the courier partner.
+- Out for Delivery: Order with the delivery agent, expected same day.
+- Delivered: Order successfully delivered.
+- Cancelled: Order cancelled before dispatch.
+- Return Requested: Customer has initiated a return.
+- Returned: Item received back at warehouse.
+- Refund Initiated: Refund has been processed from our end.
+
+TRACKING AN ORDER
+-----------------
+Once an order is dispatched, customers receive a tracking number via email and SMS. Orders can be tracked by:
+1. Visiting the website and going to My Orders > Track Order
+2. Entering the tracking number on the courier partner's website
+3. Contacting customer support with the order ID
+
+Standard delivery tracking updates every 12 to 24 hours. Express delivery tracking updates every 4 to 6 hours.
+
+MISSING OR INCOMPLETE ORDERS
+-----------------------------
+If a customer receives an incomplete order (missing items), they should:
+1. Check the order confirmation to verify which items were in the same shipment, as some orders ship in multiple packages.
+2. Wait 24 hours as packages in the same order sometimes arrive on different days.
+3. If still missing after 24 hours, contact support with the order ID and photos of the package received.
+
+Missing item complaints must be raised within 48 hours of the last delivery scan. Claims raised after 48 hours may not be eligible for resolution.
+
+DUPLICATE ORDERS
+----------------
+If a customer accidentally places a duplicate order, they should contact support immediately. If both orders are still in "Pending" status, one can be cancelled at no charge. If one has already been dispatched, the customer must wait for delivery and initiate a return for the duplicate.
+
+BULK AND WHOLESALE ORDERS
+--------------------------
+For orders exceeding 10 units of a single product, customers should contact the business sales team at sales@store.com. Bulk orders receive a 10% to 20% discount depending on quantity and may have extended delivery timelines of 5 to 10 business days.

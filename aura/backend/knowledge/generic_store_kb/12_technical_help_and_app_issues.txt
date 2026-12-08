@@ -1,0 +1,52 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Technical Help and App Issues
+Last Updated: May 2026
+====================================================
+
+APP OR WEBSITE NOT LOADING
+--------------------------
+If the website or app is not loading or keeps showing an error:
+1. Check the internet connection and try switching between Wi-Fi and mobile data.
+2. Update the app to the latest version from the Play Store or App Store.
+3. Clear the app cache (Android: Settings > Apps > Store > Storage > Clear Cache) or the browser cache.
+4. Try the website in a different browser, or the app if the website is failing (and vice versa).
+If the problem continues for more than 30 minutes, the customer should contact support with a screenshot of the error, their device model and the app version (shown under My Account > About).
+
+OTP NOT RECEIVED
+----------------
+OTPs are sent by SMS and usually arrive within 1 minute.
+- Check that the phone number is correct and the phone has signal.
+- Wait 60 seconds before tapping Resend OTP; a maximum of 5 OTPs can be requested per hour.
+- Check that SMS from short codes or promotional senders is not blocked on the phone.
+- If the number is no longer in use, the customer can verify by email instead and then update the number (see Account and Security).
+OTPs expire after 5 minutes. Our team will never ask the customer to share an OTP.
+
+PAYMENT PAGE ERRORS
+-------------------
+If checkout shows "Payment failed" or the payment page does not open:
+- Do not retry more than twice; repeated attempts can trigger a temporary bank hold.
+- Make sure the card is enabled for online transactions and 3-D Secure (contact the bank if unsure).
+- Try another payment method (JazzCash, Easypaisa, COD) to complete the order.
+If money was deducted but no order was created, the amount is normally reversed within 3 to 5 business days (see Payments and Billing).
+
+CANNOT LOG IN
+-------------
+- Use Forgot Password on the login page if the password is not accepted.
+- After 5 failed attempts the account is locked for 30 minutes; resetting the password unlocks it immediately.
+- If the account was created with Google, use "Continue with Google" instead of a password.
+- If the login page keeps reloading, clear cookies for the website or update the app.
+
+CART AND CHECKOUT PROBLEMS
+--------------------------
+- Items disappear from the cart if they go out of stock or the price changes; the cart shows a notice when this happens.
+- Flash sale items are reserved in the cart for only 10 minutes.
+- If a promo code field or the Place Order button does nothing, refresh the page or update the app, then try again.
+- Delivery options shown depend on the delivery address; check the address if Express or Same-Day is missing.
+
+NOTIFICATIONS
+-------------
+Order updates are sent by email, SMS and app push notifications. If push notifications are not arriving, allow notifications for the app in the phone settings and make sure My Account > Notifications has order updates switched on. Order and delivery SMS cannot be switched off.
+
+REPORTING A BUG
+---------------
+Customers can report a bug from My Account > Help > Report a Problem, or by emailing support@store.com with a screenshot or screen recording, the device model and the app version. Reported bugs that affected an order (for example, a voucher that failed because of an error) are reviewed, and goodwill credit may be offered.

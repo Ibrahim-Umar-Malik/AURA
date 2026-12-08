@@ -1,0 +1,46 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Sizes and Products
+Last Updated: December 2026
+====================================================
+
+DEPARTMENTS
+-----------
+AURA Wear sells everyday clothing in five departments: Men, Women, Kids, Juniors and Accessories. Men's range includes t-shirts, polos, shirts, hoodies and sweatshirts, jackets, jeans, trousers, joggers and shorts. Women's range includes tops, t-shirts, dresses, shirts, hoodies and sweatshirts, jeans, trousers and skirts. Accessories include caps, bags, socks and belts.
+
+SIZE GUIDE (ADULT TOPS)
+-----------------------
+- XS: chest 33-35 inches, waist 26-28.
+- S: chest 35-37 inches, waist 28-30.
+- M: chest 38-40 inches, waist 31-33 (our most popular size).
+- L: chest 41-43 inches, waist 34-36.
+- XL: chest 44-46 inches, waist 37-39.
+- XXL: chest 47-49 inches, waist 40-42 (men's styles only).
+If you're between sizes, choose the larger size for relaxed and oversized fits and the smaller one for fitted styles.
+
+JEANS AND TROUSER SIZES
+-----------------------
+Jeans and chinos use waist sizes in inches: 28 to 36 for men and 24 to 32 for women. Some trousers with elastic waists use XS to XL.
+
+KIDS AND JUNIORS SIZES
+----------------------
+Kids sizes go by age: 2-3Y, 4-5Y, 6-7Y, 8-9Y and 10-11Y. Juniors sizes go by year: 12Y, 13Y, 14Y and 15Y.
+
+FITS
+----
+Each product page lists the fit: Regular, Slim, Relaxed, Oversized, Boxy, Cropped, Fitted, Straight, Wide leg, Mom fit or Tapered. Oversized and boxy styles are designed to look roomy; order your usual size.
+
+STOCK AND SOLD-OUT SIZES
+------------------------
+Each colour and size has its own stock. On the product page, sold-out sizes are crossed out, and when only a few are left the page says "Only N left in this size". AURA can check stock for a product, colour and size in the chat. We can't reserve items or promise when a sold-out size will come back.
+
+MATERIALS AND CARE
+------------------
+Product pages list the material (for example 100% cotton jersey, cotton pique, linen blend, denim) and care instructions. Most items: machine wash cold inside out, don't bleach, tumble dry low.
+
+PRODUCT IMAGES
+--------------
+AURA Wear shows original illustrations of each product in the selected colour instead of photographs. Colours are shown as closely as possible but can look slightly different on screens.
+
+ABOUT AURA WEAR
+---------------
+AURA Wear is a demo clothing store built for a university final-year project to give AURA, an AI customer-support assistant, a real store to support. Products, names and illustrations are original to the project. Orders are real records but no payments are taken and nothing is actually shipped.

@@ -1,0 +1,26 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Contact, Support and Complaints
+Last Updated: December 2026
+====================================================
+
+HOW TO GET HELP
+---------------
+AURA, the AI support assistant, is in the chat bubble ("Ask AURA") at the bottom of every page, 24 hours a day. AURA can answer questions about orders, delivery, sizes, stock and returns, and for signed-in customers it can look up orders, the bag and returns, and start a return.
+
+TALKING TO A PERSON
+-------------------
+Human support is available Monday to Saturday, 9 AM to 9 PM. Ask AURA to connect you to a person ("I want to talk to a human"); during support hours a specialist joins the same chat. Outside support hours, AURA flags the chat so the team follows up, and you can email support@aurawear.example. We reply to emails within 24 hours on business days.
+
+There is no phone helpline.
+
+COMPLAINTS
+----------
+To raise a complaint, tell AURA what happened and ask for a person, or email support@aurawear.example with your order number, what went wrong and photos if relevant. Complaints are acknowledged within 2 hours during support hours and most are resolved within 3 business days. If a complaint isn't resolved, ask for it to be escalated to the support team lead.
+
+RIDER ISSUES
+------------
+Never pay the rider more than the cash-on-delivery amount on your order. If a rider asks for extra money or behaves badly, report it with the order number and the date and time of delivery; it is handled as a priority complaint.
+
+WHAT TO HAVE READY
+------------------
+Your order number (ORD-2026-...), or Return ID (RET-2026-...) for returns, and the email or mobile number used at checkout. Never share passwords, card numbers or your full CNIC in the chat.

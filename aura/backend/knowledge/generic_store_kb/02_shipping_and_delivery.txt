@@ -1,0 +1,76 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Shipping and Delivery
+Last Updated: May 2026
+====================================================
+
+DELIVERY OPTIONS AND TIMELINES
+--------------------------------
+We offer three delivery options at checkout:
+
+Standard Delivery:
+- Delivery within 4 to 7 business days.
+- Free on orders above Rs. 2,000.
+- Flat charge of Rs. 200 on orders below Rs. 2,000.
+
+Express Delivery:
+- Delivery within 1 to 2 business days.
+- Available in major cities: Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan.
+- Flat charge of Rs. 500 regardless of order value.
+
+Same-Day Delivery:
+- Available for orders placed before 12 PM.
+- Limited to customers within the city limits of Karachi, Lahore, and Islamabad.
+- Flat charge of Rs. 800.
+- Not available on Sundays and public holidays.
+
+DELIVERY COVERAGE AREAS
+------------------------
+We deliver to all cities and towns across Pakistan. However, Same-Day and Express delivery are only available in selected major cities as listed above. Standard delivery covers all locations including rural areas, with delivery timelines extended to 7 to 10 business days for remote locations.
+
+For international shipping inquiries, customers should email international@store.com. International shipping is not available through the standard website checkout.
+
+DELIVERY ATTEMPT POLICY
+------------------------
+Our courier partners make up to 3 delivery attempts on consecutive business days. Before each attempt, the delivery agent will call the customer on the provided contact number. If all 3 attempts fail:
+- The package is returned to our warehouse.
+- The customer is notified by email.
+- The customer can request a re-delivery (an additional shipping fee of Rs. 150 applies).
+- If no response is received within 5 days of the failed delivery notice, the order is automatically cancelled and a refund is issued, minus the original shipping fee.
+
+Customers should ensure their contact number and address are accurate at the time of ordering to avoid failed deliveries.
+
+DELIVERY TO INCORRECT ADDRESS
+------------------------------
+If the customer provided an incorrect address and the order has already been dispatched:
+- If the delivery has not yet been attempted, we can request an address update with the courier. This is not guaranteed and depends on the courier partner.
+- If the delivery has already been attempted or delivered to the wrong address, the customer must file a complaint immediately with their order ID, correct address, and proof of address.
+- Address correction charges of Rs. 200 may apply.
+
+FREE DELIVERY CONDITIONS
+------------------------
+Free standard delivery applies when:
+- The cart total (after discounts) exceeds Rs. 2,000.
+- The customer is a Premium Member (all orders qualify regardless of amount).
+- A valid free delivery promo code is applied at checkout.
+
+Free delivery does not apply to Express or Same-Day delivery options.
+
+DELIVERY DELAYS
+---------------
+Deliveries may be delayed due to:
+- Public holidays or national emergencies.
+- Adverse weather conditions or natural disasters.
+- High-volume sale periods (such as 11.11 or Black Friday). During sale events, standard delivery timelines may increase by 2 to 3 business days.
+- Courier partner operational issues.
+
+In case of a delay beyond the expected delivery date, customers should first check the tracking status. If there has been no tracking update for more than 48 hours, they should contact customer support with their order ID.
+
+DELIVERY VERIFICATION
+---------------------
+For high-value orders above Rs. 10,000, our delivery agents may require the customer to present their CNIC or a signed confirmation upon delivery. This is a security measure to prevent fraud. Customers who are unable to receive the delivery personally can authorize another person by providing their name and CNIC to customer support in advance.
+
+OPEN DELIVERY POLICY
+--------------------
+Customers are encouraged to open and inspect their order in front of the delivery agent before signing the delivery confirmation. If the package or item appears damaged, the customer has the right to refuse delivery. In that case, the agent will return the package and the customer will receive a full refund.
+
+Once delivery is accepted and the agent has left, damage claims must go through the standard returns and complaints process.

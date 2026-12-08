@@ -1,0 +1,30 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Account, Security and Privacy
+Last Updated: December 2026
+====================================================
+
+CREATING AN ACCOUNT
+-------------------
+Click Sign in (top right), then "Create an account". Enter your name, email and a password of at least 8 characters. Items already in the bag stay in the bag after signing up or signing in.
+
+With an account you can see all your orders under My Account, cancel orders within 2 hours, start returns, and let AURA look up your orders, bag and returns in the chat.
+
+SIGNING IN AND OUT
+------------------
+Click Sign in (top right) and enter your email and password. To sign out, go to My Account and click Sign out.
+
+FORGOTTEN PASSWORD
+------------------
+Password reset by email isn't available yet. Ask AURA to connect you to a support specialist, or email support@aurawear.example from the email address on your account, and the team will help you get back in.
+
+GUEST ORDERS
+------------
+Guests can track an order on the Track your order page with the order number and mobile number. To manage orders in My Account and get order help from AURA, create an account with the same email used at checkout.
+
+SECURITY
+--------
+AURA Wear will never ask for your password, card number, CNIC or bank details in the chat. AURA can only see the orders of the account you are signed in with; it can't see anyone else's orders.
+
+PRIVACY
+-------
+We store your account details, orders, returns, chats with AURA (and voice messages if you send them) and anonymous browsing events. They are used to run the store, to let AURA help with your own orders, and for anonymised analytics in a university project. To have your data deleted, email privacy@aurawear.example. The full privacy notice is on the Privacy notice page (footer).

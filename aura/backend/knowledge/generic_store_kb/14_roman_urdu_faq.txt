@@ -1,0 +1,86 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Roman Urdu FAQ (Aam Sawalat)
+Last Updated: May 2026
+====================================================
+
+Yeh sawalat Roman Urdu mein hain, jaise customers likhte hain. Jawab bhi Roman Urdu mein hain.
+
+----------------------------------------------------
+ORDER AUR TRACKING
+----------------------------------------------------
+
+Q: Mera order kahan hai? Order track kaise karun?
+A: Order dispatch hone ke baad aap ko email aur SMS par tracking number milta hai. Website par My Orders > Track Order mein ja kar status dekhein, ya courier ki website par tracking number daalein. Standard delivery ka status har 12 se 24 ghante mein update hota hai.
+
+Q: Mera order kab tak aayega?
+A: Standard delivery 4 se 7 working days leti hai (door daraz ilaqon mein 7 se 10 din). Express delivery 1 se 2 working days mein aati hai (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan). Agar 48 ghante se tracking update nahi hua to order ID ke saath support se rabta karein.
+
+Q: Order cancel kaise karun?
+A: Order lagane ke 2 ghante ke andar, jab tak status Pending ya Confirmed ho, My Orders mein order select kar ke Cancel Order dabayein. Processing ya Dispatched hone ke baad cancel nahi hota; delivery ke baad return karna hoga. Cancel ka refund 3 se 5 working days mein original payment method par aata hai.
+
+Q: Order mein address ya size change ho sakta hai?
+A: Haan, order lagane ke 1 ghante ke andar, agar status abhi Processing nahi hua. Foran live chat ya helpline par support se rabta karein.
+
+Q: Parcel Delivered dikha raha hai lekin mila nahi.
+A: Pehle darwaze ke aas paas, padosiyon ya building guard se pata karein. Agar parcel waqai gum hai to delivery scan ke 48 ghante ke andar order ID ke saath support se rabta karein, hum courier ke saath tehqeeq karenge.
+
+----------------------------------------------------
+RETURN AUR REFUND
+----------------------------------------------------
+
+Q: Return kaise karun?
+A: Delivery ke 7 din ke andar My Orders > order select > Return Item dabayein, wajah chunein, kam az kam 2 saaf tasveerein upload karein, aur Home Pickup ya Drop-off (dono free) chunein. 1 ghante mein Return ID mil jati hai aur 1 se 2 working days mein pickup hota hai.
+
+Q: Mujhe cheez pasand nahi aayi, kya wapis ho sakti hai?
+A: Sirf pasand na aane par return accept nahi hota, siwaye Premium Members ke jinhein 14 din ki no-questions-asked return ki suhulat hai. Cheez istemal na hui ho aur tags ke saath original packing mein ho.
+
+Q: Mera refund kab tak aayega?
+A: Return approve hone ke baad card par refund 5 se 7 working days mein hota hai (bank mein dikhne mein 2 se 5 din aur lag sakte hain). Store Wallet mein refund 24 ghante mein aata hai. COD orders ka refund bank transfer se 5 se 7 working days mein hota hai; iske liye account title, account number aur IBAN dena hota hai.
+
+Q: Refund abhi tak nahi aaya.
+A: Pehle bank statement ya wallet balance check karein, phir bank se pata karein. Agar phir bhi nahi aaya to Return ID aur order ID ke saath support se rabta karein; hum 2 working days mein jawab dete hain.
+
+Q: Size exchange ho sakta hai?
+A: Direct exchange nahi hota. Purani cheez return karein aur sahi size ka naya order lagayein.
+
+----------------------------------------------------
+PAYMENT
+----------------------------------------------------
+
+Q: Paise kat gaye lekin order nahi laga.
+A: Yeh aam tor par temporary hold hota hai jo 3 se 5 working days mein wapis aa jata hai. 5 din ke baad bhi na aaye to bank SMS wala transaction reference number le kar support se rabta karein.
+
+Q: Do dafa paise kat gaye.
+A: Confirm hone par extra charge 5 se 7 working days mein original payment method par wapis ho jata hai. Dono transaction reference numbers support ko bhejein.
+
+Q: Kya qiston mein payment ho sakti hai?
+A: Haan, Buy Now Pay Later (BNPL) Rs. 3,000 se Rs. 50,000 tak ke orders par available hai: 3 barabar mahana qistein, 0% markup. Iske liye verified phone number, valid card aur kam az kam 1 mukammal order zaroori hai.
+
+Q: Cash on delivery hai?
+A: Haan, Rs. 50,000 tak ke orders par COD available hai aur iski koi extra fee nahi. Rider ko card nahi diya ja sakta, poori raqam tayyar rakhein.
+
+----------------------------------------------------
+ACCOUNT AUR PREMIUM
+----------------------------------------------------
+
+Q: Password bhool gaya hoon.
+A: Login page par Forgot Password dabayein aur registered email ya phone number daalein. Email link 15 minute aur SMS OTP 5 minute ke liye valid hota hai.
+
+Q: OTP nahi aa raha.
+A: 60 second intezar kar ke Resend OTP dabayein (ghante mein zyada se zyada 5). Number sahi hai aur phone mein signal hai, yeh check karein. Hamari team kabhi OTP nahi maangti.
+
+Q: Premium kitne ka hai aur kya milta hai?
+A: Premium Rs. 299 mahana ya Rs. 1,999 saalana hai. Is mein har order par free standard delivery, 14 din return, priority support, sale mein 24 ghante pehle entry, har mahine Rs. 200 ka voucher aur double points milte hain. Pehli dafa 30 din ka free trial hai.
+
+----------------------------------------------------
+SHIKAYAT AUR RABTA
+----------------------------------------------------
+
+Q: Shikayat kaise darj karun?
+A: Live chat, helpline ya complaints@store.com par shikayat karein. Aap ko Ticket ID milegi. Order ID, masle ki tafseel aur tasveerein saath bhejein. 2 ghante mein jawab aur aam tor par 3 working days mein hal hota hai.
+
+Q: Insaan se baat karni hai.
+A: Chat mein "talk to an agent" likhein. Support team Monday se Saturday, subah 9 se raat 9 baje tak available hai. Is waqt ke baad AURA ticket bana deta hai aur agle din team rabta karti hai.
+
+Q: Customer care ka waqt kya hai?
+A: Monday se Saturday, subah 9 se raat 9 baje. Ramzan mein 10 se 6. Eid ke pehle do din human support band hoti hai, lekin AURA 24 ghante available hai.

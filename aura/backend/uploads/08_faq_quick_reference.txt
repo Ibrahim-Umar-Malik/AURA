@@ -1,0 +1,68 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Frequently Asked Questions — Quick Reference
+Last Updated: December 2026
+====================================================
+
+Short answers to the questions AURA Wear customers ask most.
+
+----------------------------------------------------
+ORDERS AND DELIVERY
+----------------------------------------------------
+
+Q: How can I track my order?
+A: Sign in and open the order under My Account, use the Track your order page with your order number and mobile number, or ask AURA in the chat while signed in. A tracking number appears once the order is dispatched.
+
+Q: How long does delivery take?
+A: Standard delivery takes 4 to 7 business days (free over Rs. 2,000, otherwise Rs. 200). Express takes 1 to 2 business days for Rs. 500 in Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad and Multan. Same-Day costs Rs. 800 in Karachi, Lahore and Islamabad for orders before 12 PM.
+
+Q: Can I cancel my order?
+A: Yes, within 2 hours of placing it while it is Pending or Confirmed: My Account > the order > Cancel order.
+
+Q: Do you ship outside Pakistan?
+A: No, we deliver within Pakistan only.
+
+----------------------------------------------------
+PAYMENTS AND OFFERS
+----------------------------------------------------
+
+Q: How do I pay?
+A: Cash on delivery only, for orders up to Rs. 50,000. Card and wallet payments aren't available.
+
+Q: Do you have any discount codes?
+A: There are no promo codes or vouchers right now. Sale prices are applied automatically on the Sale page.
+
+----------------------------------------------------
+RETURNS
+----------------------------------------------------
+
+Q: What is your return policy?
+A: Unworn items with tags can be returned within 7 days of delivery for wrong size, damage, not as described, wrong item or incomplete order. Socks, caps and Final sale items can't be returned. Home pickup and drop-off are both free.
+
+Q: How do I return an item?
+A: Sign in, open the order in My Account and click Return this item, or ask AURA in the chat and tap the item's Return button. You get a Return ID straight away.
+
+Q: Can I exchange for a different size?
+A: There are no direct exchanges: return the item and order the size you want.
+
+Q: When do I get my refund?
+A: After inspection (2 to 3 business days at the warehouse), refunds go by bank transfer within 5 to 7 business days of approval.
+
+----------------------------------------------------
+SIZES AND STOCK
+----------------------------------------------------
+
+Q: How do I find my size?
+A: See the Size guide link on every product page. Size M fits a 38-40 inch chest. Jeans use waist sizes in inches.
+
+Q: Is this item available in my size?
+A: Sold-out sizes are crossed out on the product page. AURA can also check stock for a product, colour and size in the chat.
+
+----------------------------------------------------
+ACCOUNT AND SUPPORT
+----------------------------------------------------
+
+Q: I forgot my password.
+A: Online password reset isn't available yet. Ask AURA to connect you to a person or email support@aurawear.example from your account email.
+
+Q: How do I talk to a person?
+A: Ask AURA to connect you. Human support is online Monday to Saturday, 9 AM to 9 PM; outside those hours email support@aurawear.example.

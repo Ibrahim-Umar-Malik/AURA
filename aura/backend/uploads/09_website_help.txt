@@ -1,0 +1,26 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Website Help
+Last Updated: December 2026
+====================================================
+
+FINDING PRODUCTS
+----------------
+Use the department links at the top (Men, Women, Kids, Juniors, Accessories, Sale) or the Search box. On a department page you can filter by category, size and colour and sort by newest, popular or price.
+
+THE BAG AND CHECKOUT
+--------------------
+Choose a colour and size on the product page and click Add to bag. Open the bag from the bag icon (top right) to change quantities or remove items, then click Checkout. Items stay in your bag on this browser, and in your account when you're signed in.
+
+If an item says "Only N left" or a size goes out of stock while it's in your bag, reduce the quantity or choose another size before checking out.
+
+COMMON PROBLEMS
+---------------
+- Add to bag does nothing: choose a size first; sold-out sizes can't be added.
+- Checkout says the delivery option isn't available: Express and Same-Day only work for certain cities; choose Standard Delivery.
+- "Cash on delivery is available on orders up to Rs. 50,000": reduce the order or split it.
+- Can't sign in: check the email and password; password reset isn't available yet, so ask AURA to connect you to a person.
+- Page looks broken or out of date: refresh the page, or clear the browser cache. The site works on current Chrome, Edge, Firefox and Safari, on phones and computers.
+
+THE CHAT
+--------
+The "Ask AURA" button opens the support chat. If the chat says it's offline or "starting up", wait a minute and press Retry. Sign in before chatting so AURA can see your orders.

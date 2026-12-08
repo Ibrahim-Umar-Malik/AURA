@@ -1,0 +1,11 @@
+.env
+aura.db
+chroma_data/
+voice_recordings/
+tests/
+evaluation/
+knowledge/
+__pycache__/
+*.pyc
+.pytest_cache/
+aura_settings.json

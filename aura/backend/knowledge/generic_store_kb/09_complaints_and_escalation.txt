@@ -1,0 +1,51 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Complaints and Escalation
+Last Updated: May 2026
+====================================================
+
+HOW TO RAISE A COMPLAINT
+------------------------
+Customers can raise a complaint through live chat, the helpline, or by emailing complaints@store.com. Every complaint receives a Ticket ID (format: TKT- followed by 8 digits) by email and SMS. Customers should keep the Ticket ID for any follow-up.
+
+To resolve a complaint quickly, customers should share:
+- Order ID (and Return ID, if relevant).
+- A clear description of the issue.
+- Photos or a short video for damaged, wrong, or missing items.
+- Transaction reference numbers for payment issues.
+
+RESPONSE AND RESOLUTION TIMES
+-----------------------------
+- Acknowledgement: within 2 hours during support hours (Monday to Saturday, 9 AM to 9 PM).
+- Standard complaints (delivery delays, returns, product issues): resolved within 3 business days.
+- Priority complaints (payment deducted without an order, double charges, unauthorised orders, safety hazards): investigated within 24 hours.
+- Premium Members' complaints are handled in a priority queue.
+
+If a resolution will take longer than promised, the customer is updated by email with a new expected date.
+
+ESCALATION LEVELS
+-----------------
+Level 1: Customer Support Agent (live chat, helpline, AURA assistant hand-off).
+Level 2: Senior Support Specialist or Team Lead. A customer can request Level 2 if the issue is not resolved within the promised time or if they are unhappy with the Level 1 outcome.
+Level 3: Customer Relations Manager. Reserved for unresolved Level 2 cases, repeated failures on the same order, or high-value orders above Rs. 50,000. Escalate by emailing escalations@store.com with the Ticket ID.
+
+Customers can ask to speak to a human agent at any point in a chat with the AURA assistant.
+
+GOODWILL COMPENSATION
+---------------------
+Compensation is at the discretion of the support team and is offered as Store Wallet credit or a voucher. Typical guidelines:
+- Delivery more than 5 business days later than the promised date: Rs. 200 voucher.
+- Wrong, damaged, or missing item caused by us: free return pickup plus a Rs. 300 voucher.
+- Repeated failure on the same order (two or more failed resolutions): up to Rs. 1,000 wallet credit.
+Compensation is not offered for delays caused by incorrect address details, the customer being unavailable for delivery, public holidays, or severe weather.
+
+COMPLAINTS ABOUT DELIVERY AGENTS
+--------------------------------
+Rude behaviour, demands for extra money, or false "customer not available" updates from delivery agents should be reported with the order ID and the date and time of the incident. These are shared with the courier partner and treated as priority complaints. Customers should never pay delivery agents any amount beyond the COD amount shown in their order.
+
+CUSTOMER CONDUCT
+----------------
+Our team is committed to helping every customer respectfully. Abusive, threatening, or harassing language toward staff may result in the chat being ended, and repeated incidents may lead to account restrictions.
+
+FEEDBACK AFTER RESOLUTION
+-------------------------
+After a ticket is closed, the customer receives a short satisfaction survey. If the customer marks the issue as unresolved, the ticket is automatically reopened and moved to Level 2.

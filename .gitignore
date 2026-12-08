@@ -1,0 +1,30 @@
+# ---- secrets (never commit) ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+.claude/settings.local.json
+kaggle-qwen-serving/build/
+kaggle-qwen-serving/output/
+
+# ---- local data ----
+aura/backend/aura.db
+aura/backend/chroma_data/
+aura/backend/voice_recordings/
+aura/backend/aura_settings.json
+aura/backend/tests/results/
+aura/store/.localdb/
+logs/
+.aura_pids.json
+*.zip
+
+# ---- build output / dependencies ----
+node_modules/
+.next/
+out/
+.vercel/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo

@@ -1,0 +1,39 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Contact and Support Channels
+Last Updated: May 2026
+====================================================
+
+SUPPORT CHANNELS
+----------------
+- AURA AI assistant (live chat on website and app): available 24/7. AURA can answer questions, check policies, and hand the chat to a human agent during support hours.
+- Human live chat agents: Monday to Saturday, 9 AM to 9 PM.
+- Helpline: Monday to Saturday, 9 AM to 9 PM. The helpline number is listed under Help > Contact Us on the website and app.
+- WhatsApp support: Monday to Saturday, 9 AM to 9 PM, via the official number listed under Help > Contact Us (look for the verified business badge).
+- Email: support@store.com, for non-urgent queries. Replies within 24 hours on business days.
+- Complaints: complaints@store.com. Escalations: escalations@store.com.
+- Business and bulk orders: sales@store.com. International shipping: international@store.com. Invoices and tax: billing@store.com. Security and phishing reports: security@store.com.
+
+SUPPORT HOURS AND HOLIDAYS
+--------------------------
+- Regular hours: Monday to Saturday, 9 AM to 9 PM. Sunday: AURA assistant and email only.
+- Ramadan hours: 10 AM to 6 PM, Monday to Saturday.
+- Eid ul Fitr and Eid ul Adha: human support is closed on the first two days of Eid; AURA remains available.
+- Messages received outside support hours are answered at the start of the next support day.
+
+LANGUAGES
+---------
+Support is available in English and Urdu. Customers can write in Roman Urdu to the AURA assistant.
+
+WHAT TO HAVE READY
+------------------
+To get help faster, customers should have their order ID (shown in My Orders and in the confirmation email), the registered email or phone number, and any Return ID or Ticket ID. For payment issues, the transaction reference number from the bank SMS or statement is needed.
+
+For security, agents may ask the customer to confirm their registered email or phone number and a recent order before discussing account details. Agents will never ask for a password, OTP, card PIN, or CVV.
+
+TALKING TO A HUMAN
+------------------
+In chat, customers can type "talk to an agent" at any time. During support hours, the chat is transferred to the next available agent (Premium Members are prioritised). Outside support hours, the AURA assistant creates a ticket and a human agent follows up at the start of the next support day.
+
+HELP CENTRE
+-----------
+The Help Centre (Help in the website footer and app menu) contains self-service guides for orders, delivery, returns, payments, and account settings, as well as the list of return drop-off locations under Help > Return Drop-off Locations.

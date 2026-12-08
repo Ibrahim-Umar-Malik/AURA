@@ -1,0 +1,61 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Payments and Billing
+Last Updated: May 2026
+====================================================
+
+ACCEPTED PAYMENT METHODS
+------------------------
+We accept the following payment methods at checkout:
+- Credit and debit cards (Visa, Mastercard, UnionPay, PayPak).
+- Mobile wallets: JazzCash and Easypaisa.
+- Direct bank transfer (IBFT) through the payment gateway.
+- Cash on Delivery (COD).
+- Store Wallet balance.
+- Buy Now Pay Later (BNPL) in 3 instalments.
+
+All prices on the website are in Pakistani Rupees (Rs.) and include applicable sales tax. International cards are accepted, but the customer's bank may charge a currency conversion fee.
+
+CASH ON DELIVERY (COD)
+----------------------
+- COD is available on orders up to Rs. 50,000. Orders above Rs. 50,000 must be prepaid.
+- There is no extra fee for COD.
+- Customers should keep the exact amount ready. Delivery agents cannot accept card payments or give large change.
+- COD may be disabled for an account that has refused 2 or more COD deliveries in the last 6 months. Prepaid methods remain available.
+- Refunds for COD orders are made by bank transfer within 5 to 7 business days after return approval. The customer must share their account title, account number, and IBAN with support.
+
+BUY NOW PAY LATER (BNPL)
+------------------------
+- Available at checkout for orders between Rs. 3,000 and Rs. 50,000.
+- The order amount is split into 3 equal monthly instalments at 0% markup.
+- The first instalment is charged at checkout; the remaining two are charged automatically on the same date in the following two months.
+- Eligibility: a verified phone number, a valid debit or credit card, and at least 1 completed (delivered and not returned) order on the account.
+- A late fee of Rs. 300 applies to each instalment that fails after 3 automatic retry attempts.
+- If a BNPL order is returned, any instalments already paid are refunded and future instalments are cancelled.
+
+FAILED OR DOUBLE PAYMENTS
+-------------------------
+If payment was deducted but the order was not placed, it is usually a temporary hold. The amount is reversed automatically within 3 to 5 business days. If it has not been reversed after 5 business days, the customer should contact support with the transaction reference number from their bank SMS or statement.
+
+If a customer was charged twice for the same order, the duplicate charge is refunded to the original payment method within 5 to 7 business days once confirmed. The customer should share both transaction reference numbers with support.
+
+STORE WALLET
+------------
+- The Store Wallet holds refunds (when the Instant Refund option is chosen), cashback, and goodwill credits.
+- Wallet balance can be used on any future order and can be combined with other payment methods.
+- Wallet balance does not expire.
+- Wallet balance cannot be topped up with cash and cannot be withdrawn to a bank account, except when an account is permanently closed (see Account and Security).
+- Wallet balance is visible under My Account > Wallet, along with the full transaction history.
+
+INVOICES AND RECEIPTS
+---------------------
+- A digital invoice is emailed when an order is delivered.
+- Invoices can also be downloaded anytime from My Orders > Order Details > Download Invoice.
+- Businesses that need an invoice with their NTN (National Tax Number) should email billing@store.com with the order ID and NTN within 30 days of delivery.
+
+PRICES AND PRICE CHANGES
+------------------------
+The price shown at checkout is the final price for that order. Prices may change at any time due to promotions or supplier updates. We do not adjust the price of an order that has already been placed, except under Premium Price Protection: Premium Members who see a lower price for the same item (same seller and variant) within 7 days of their order receive the difference as Store Wallet credit. Price Protection does not apply to flash sale or clearance prices.
+
+PAYMENT SECURITY
+----------------
+Card details are processed and stored by our PCI-DSS compliant payment gateway, not on our servers. Card payments may require 3-D Secure verification with an OTP from the customer's bank. Our staff will never ask a customer for their card PIN, CVV, or OTP.

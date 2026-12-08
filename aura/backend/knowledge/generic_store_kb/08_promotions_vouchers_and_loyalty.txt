@@ -1,0 +1,46 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Promotions, Vouchers and Loyalty
+Last Updated: May 2026
+====================================================
+
+PROMO CODES AND VOUCHERS
+------------------------
+- Only one promo code or voucher can be applied per order.
+- Each code has a minimum order value, an expiry date, and may apply only to certain categories or brands. These conditions are shown in My Account > Vouchers.
+- Codes must be applied before payment. Discounts cannot be added to an order after checkout.
+- If an order paid with a voucher is cancelled before dispatch, the voucher is restored to the account if it has not expired. If the order is partially returned, the voucher discount is deducted proportionally from the refund.
+- Vouchers have no cash value and cannot be transferred or exchanged for wallet credit.
+
+WHY A PROMO CODE MAY NOT WORK
+-----------------------------
+Common reasons: the code is mistyped, expired, already used, below the minimum order value, not valid for items in the cart (for example, excluded brands or Sold by a Verified Seller items), or limited to first-time customers or specific payment methods. If all conditions are met and it still fails, the customer should contact support before completing the order.
+
+SALE EVENTS
+-----------
+Major sale events include the Ramadan Sale, 11.11, Black Friday (White Friday), Year-End Sale, and the monthly Payday Sale (25th to 28th of each month).
+- During major sales, standard delivery may take 2 to 3 extra business days.
+- Flash sale items are limited per customer (usually 1 to 2 units) and are reserved for only 10 minutes in the cart.
+- Clearance and flash sale items may be marked Final Sale and cannot be returned unless they arrive damaged, defective, or incorrect.
+- Premium Members get 24-hour early access to major sales.
+
+LOYALTY POINTS (STORE POINTS)
+-----------------------------
+- Customers earn 1 Store Point for every Rs. 100 spent on delivered orders (Premium Members earn 2 points per Rs. 100).
+- Points are credited 7 days after delivery, once the return window has passed.
+- 100 points can be redeemed for Rs. 50 off at checkout, with a minimum redemption of 200 points.
+- Points cannot cover more than 30% of an order's value.
+- Points expire 12 months after they are earned.
+- Points earned on an order are reversed if that order is returned.
+- Points balance and history: My Account > Store Points.
+
+REFER A FRIEND
+--------------
+Customers can share their referral link from My Account > Refer a Friend. When a new customer signs up with the link and completes their first order of Rs. 1,500 or more (delivered and not returned), both the referrer and the friend receive a Rs. 300 voucher. A customer can earn referral rewards for up to 10 friends per year.
+
+BANK AND WALLET OFFERS
+----------------------
+Partner banks and mobile wallets periodically offer extra discounts (for example, 10% off up to Rs. 1,000 with selected cards). Offer terms are shown on the checkout page. The discount is applied by the bank or wallet partner, and any issues with a missing bank discount must be raised with that bank; our support can provide the order details needed.
+
+CASHBACK
+--------
+Cashback promotions are credited to the Store Wallet within 7 days after delivery. Cashback is reversed if the order is returned or cancelled.

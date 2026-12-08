@@ -1,0 +1,25 @@
+# Web + database
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sqlalchemy[asyncio]>=2.0.0
+aiosqlite>=0.20.0
+asyncpg>=0.30.0                 # Postgres (Neon) in production
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.9          # knowledge-base file uploads
+python-jose[cryptography]>=3.3.0 # admin JWTs
+passlib>=1.7.4                   # password hashing (pbkdf2_sha256)
+httpx>=0.27.0                    # ElevenLabs voice API
+
+# Intent + sentiment models
+transformers>=4.40.0
+torch>=2.0.0
+
+# RAG + LLM
+chromadb>=0.5.0                  # vector store (embeds with its built-in all-MiniLM-L6-v2)
+langchain-core>=0.3.0
+langchain-openai>=0.1.0          # client for vLLM's OpenAI-compatible API (Qwen on Kaggle)
+pymupdf>=1.24.0                  # text from uploaded PDF documents
+
+# Reports
+reportlab>=4.2.0                 # PDF analytics report

@@ -1,0 +1,54 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Returns and Refunds
+Last Updated: December 2026
+====================================================
+
+RETURN POLICY OVERVIEW
+----------------------
+Items can be returned within 7 days of delivery. Items must be unworn and unwashed, with the original tags attached.
+
+Accepted return reasons:
+- Wrong size
+- Damaged or defective
+- Not as described
+- Wrong item received
+- Incomplete order
+
+NON-RETURNABLE ITEMS
+--------------------
+Socks, caps and any product marked "Final sale" on its product page can't be returned, for hygiene reasons. Items returned after the 7-day window can't be accepted.
+
+HOW TO RETURN AN ITEM
+---------------------
+There are two ways to start a return:
+1. On the website: sign in, go to My Account, open the order and click "Return this item" next to the item. Choose a reason and Home Pickup or Drop-off.
+2. In the chat: sign in and tell AURA you want to return something. AURA shows a Return button for each eligible item; tap one, pick a reason and pickup or drop-off, and confirm.
+
+Both ways give a Return ID straight away. Return IDs look like RET-2026-000045. Returns are only available for signed-in customers, because the order must belong to the customer's account.
+
+PICKUP AND DROP-OFF
+-------------------
+Home Pickup (free): a courier pickup is scheduled within 1 to 2 business days. Pack the item in its original packaging with tags attached.
+Drop-off (free): drop the parcel at any courier partner drop-off centre and mention the Return ID.
+
+RETURN STATUS TRACKING
+----------------------
+The return status shows on the order page and AURA can report it in the chat. The stages are:
+- Return Requested: request received.
+- Pickup Scheduled: courier pickup arranged.
+- In Transit: item on its way back to the warehouse.
+- Received at Warehouse: item received, waiting for inspection.
+- Inspection Complete: item inspected.
+- Refund Initiated: refund being processed.
+- Refund Completed: money sent to the customer.
+- Rejected: the item didn't meet the return conditions (for example worn or without tags); it is sent back to the customer.
+
+REFUNDS
+-------
+Returned items are inspected within 2 to 3 business days of reaching the warehouse. Because orders are paid cash on delivery, refunds are made by bank transfer within 5 to 7 business days after the return is approved. Our team contacts the customer to collect the account title and IBAN; never share these in a public place.
+
+Delivery charges are refunded only if the whole order is returned because of our mistake (wrong, damaged or missing items).
+
+EXCHANGES
+---------
+We don't do direct exchanges. To get a different size or colour, return the item and place a new order for the one you want.

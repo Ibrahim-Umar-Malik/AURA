@@ -1,0 +1,90 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Returns and Refunds
+Last Updated: May 2026
+====================================================
+
+RETURN POLICY OVERVIEW
+-----------------------
+We offer a 7-day return policy from the date of delivery. This means customers have 7 calendar days after receiving their order to initiate a return request. Returns are accepted for the following reasons:
+- Item received is damaged or defective.
+- Wrong item delivered (different product, size, or color from what was ordered).
+- Item is significantly different from the product description or images on the website.
+- Item arrived with missing parts or accessories.
+
+Returns are NOT accepted for:
+- Change of mind after delivery (except for Premium Members who get a 14-day no-questions-asked return window).
+- Items that have been used, washed, or had their original tags removed.
+- Perishable goods, consumables, personal hygiene products, and innerwear for hygiene reasons.
+- Customised or personalized items made to order.
+- Digital products, software, and gift cards.
+- Items listed as "Final Sale" or "Non-Returnable" on the product page.
+
+HOW TO INITIATE A RETURN
+-------------------------
+Step 1: Go to My Orders and select the order containing the item to return.
+Step 2: Click "Return Item" and select the reason for the return from the dropdown menu.
+Step 3: Upload at least 2 clear photos showing the issue (required for damage, defect, or wrong item claims).
+Step 4: Select the return pickup option — Home Pickup (free) or Drop-off at a courier centre (free).
+Step 5: Submit the return request.
+
+Once submitted, customers receive a return request confirmation with a Return ID within 1 hour. A pickup is scheduled within 1 to 2 business days.
+
+RETURN PICKUP AND DROP-OFF
+---------------------------
+Home Pickup: A courier agent will arrive within the scheduled 2-hour window. The item must be packed in its original packaging with all accessories, tags, and documentation included. The agent will provide a return receipt.
+
+Drop-off: The customer can drop the item at any designated courier partner drop-off centre. The list of drop-off points is available on the website under Help > Return Drop-off Locations. The customer must bring the Return ID when dropping off the item.
+
+RETURN INSPECTION
+-----------------
+Once the returned item reaches our warehouse, it undergoes a quality inspection within 2 to 3 business days. The customer is notified of the inspection result by email. If the return is approved, the refund is processed. If the return is rejected (for example, the item shows signs of use or damage not mentioned at the time of return), the item is shipped back to the customer and no refund is issued.
+
+REFUND METHODS AND TIMELINES
+-----------------------------
+Refunds are issued to the original payment method used during purchase:
+
+Credit or Debit Card:
+- Refund processed within 5 to 7 business days after return approval.
+- May take an additional 2 to 5 business days to reflect on the card statement depending on the bank.
+
+Bank Transfer (direct debit):
+- Refund within 5 to 7 business days after return approval.
+
+Store Wallet (Instant Refund option):
+- Refund credited to the customer's store wallet within 24 hours of return approval.
+- Can be used on any future order immediately.
+- Customers can opt for wallet refund instead of original payment method for faster resolution.
+
+Cash on Delivery (COD) orders:
+- Refund via bank transfer. Customer must provide their bank account details (account name, number, and IBAN) to the support team.
+- Processed within 5 to 7 business days.
+
+PARTIAL RETURNS
+---------------
+If a customer wants to return only some items from a multi-item order, they can do so. Each item must be returned separately or in the same return package with all Return IDs clearly noted. The refund will be issued for the returned items only. The original shipping fee is not refunded unless the entire order is returned due to our error.
+
+EXCHANGE POLICY
+---------------
+Direct exchanges (returning an item and getting a different size or color in return) are not supported. Customers who want a different variant should:
+1. Initiate a return for the original item.
+2. Place a new order for the correct variant.
+
+If the correct variant is out of stock, the customer is advised to add it to their Wishlist and will be notified when it becomes available.
+
+RETURN STATUS TRACKING
+-----------------------
+Customers can track their return status under My Orders > Returns. The stages are:
+- Return Requested: Request submitted, pending confirmation.
+- Pickup Scheduled: Courier pickup arranged.
+- In Transit: Item on its way back to the warehouse.
+- Received at Warehouse: Item received, pending inspection.
+- Inspection Complete: Item inspected, result communicated.
+- Refund Initiated: Refund has been processed.
+- Refund Completed: Amount credited to the original payment method.
+
+NON-RECEIPT OF REFUND
+----------------------
+If a customer has not received a refund after the stated timeline:
+1. Check the bank statement or wallet balance first.
+2. Contact their bank to confirm no pending credit.
+3. If still not received, contact support with the Return ID and order ID. We will investigate within 2 business days and provide a resolution.

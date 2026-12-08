@@ -1,0 +1,105 @@
+KNOWLEDGE BASE DOCUMENT
+Category: Frequently Asked Questions — Quick Reference
+Last Updated: May 2026
+====================================================
+
+This document covers the most commonly asked customer questions with direct, concise answers. It is intended to enable fast resolution of high-volume queries.
+
+----------------------------------------------------
+ORDERS
+----------------------------------------------------
+
+Q: I placed an order but did not receive a confirmation email. What should I do?
+A: Check your spam or junk folder first. If it is not there, log in to My Orders to check if the order appears. If the order shows in your account, the confirmation email may have been delayed. If the order does not appear and payment was deducted, contact support with the payment reference number.
+
+Q: Can I change my delivery address after placing an order?
+A: Yes, but only within 1 hour of placing the order and only if the order is still in Pending or Confirmed status. Contact support immediately via live chat. Address changes cannot be made once the order moves to Processing.
+
+Q: My order says Delivered but I have not received it. What do I do?
+A: First, check around your door or with neighbors or building security. Delivery agents sometimes leave packages with a guard or neighbor if the customer is unavailable. If the package is genuinely missing, contact support within 48 hours of the delivery scan with your order ID. We will investigate with the courier.
+
+Q: Can I add an item to an existing order?
+A: No. Once an order is placed, items cannot be added. You must place a new separate order for the additional item.
+
+Q: How do I cancel my order?
+A: Go to My Orders, select the order, and click Cancel Order. Cancellation is only possible within 2 hours of placing the order, while the status is Pending or Confirmed. After that, you will need to wait for delivery and initiate a return.
+
+----------------------------------------------------
+DELIVERY
+----------------------------------------------------
+
+Q: How long will my delivery take?
+A: Standard delivery takes 4 to 7 business days. Express delivery takes 1 to 2 business days (available in major cities). Same-day delivery is available for orders placed before 12 PM in Karachi, Lahore, and Islamabad.
+
+Q: My order is delayed. What should I do?
+A: Check the tracking status using your tracking number. If there has been no update for 48 hours, contact support with your order ID. Delays may occur during sale periods or due to weather conditions.
+
+Q: I was not home when the delivery was attempted. What happens?
+A: The courier will attempt delivery 3 times on consecutive business days. The agent will call before each attempt. If all 3 attempts fail, the package returns to our warehouse and you will be contacted to arrange re-delivery.
+
+Q: Is free delivery available?
+A: Yes. Standard delivery is free on orders above Rs. 2,000. Premium Members get free delivery on all orders.
+
+----------------------------------------------------
+RETURNS AND REFUNDS
+----------------------------------------------------
+
+Q: What is your return policy?
+A: We accept returns within 7 days of delivery for damaged, defective, or wrong items. Premium Members have a 14-day return window. Items must be unused and in original packaging with tags attached.
+
+Q: How long does a refund take?
+A: Refunds to credit or debit cards take 5 to 7 business days after the return is approved. Refunds to the store wallet are processed within 24 hours. COD refunds are made via bank transfer and take 5 to 7 business days.
+
+Q: I want to exchange for a different size. How do I do that?
+A: We do not offer direct exchanges. Return the item through My Orders > Return Item, and place a new order for the correct size. The refund will be issued once the return is approved.
+
+Q: My refund has not arrived. What should I do?
+A: First check your bank statement or wallet balance. If it has been more than 7 business days since your return was approved, contact support with your Return ID.
+
+----------------------------------------------------
+PAYMENTS
+----------------------------------------------------
+
+Q: My payment was deducted but the order was not placed. What happened?
+A: This is usually a temporary hold or a failed transaction where the bank deducted the amount before the payment gateway confirmed it. The amount is typically reversed within 3 to 5 business days. If it is not reversed after 5 days, contact support with the transaction reference number.
+
+Q: Can I pay in instalments?
+A: Yes. Buy Now Pay Later (BNPL) is available at checkout for orders between Rs. 3,000 and Rs. 50,000. The amount is split into 3 equal monthly instalments at 0% markup, subject to eligibility.
+
+Q: Is it safe to save my card on the website?
+A: Yes. Card details are stored by our PCI-DSS compliant payment gateway, not on our servers. We never see your full card number. You can remove saved cards from My Account > Saved Payment Methods at any time.
+
+Q: My promo code is not working. What should I do?
+A: Check that the code is entered correctly, has not expired, meets the minimum order value, and applies to the items in your cart. If everything looks correct and it still does not work, contact support before completing the order as discounts cannot be applied after checkout.
+
+----------------------------------------------------
+ACCOUNT
+----------------------------------------------------
+
+Q: I forgot my password. How do I reset it?
+A: Click Forgot Password on the login page, enter your registered email, and follow the link sent to your inbox. The reset link is valid for 15 minutes. If you do not receive the email, check your spam folder.
+
+Q: How do I change my registered phone number?
+A: Go to My Account > Profile > Edit Phone Number. You will need to verify the new number via OTP. You will also need to verify your existing number for security.
+
+Q: Can I have two accounts?
+A: No. One account per person is allowed. Having multiple accounts may result in both accounts being suspended.
+
+Q: What is Premium Membership and how much does it cost?
+A: Premium Membership offers free delivery on all orders, extended 14-day returns, priority support, early sale access, and monthly vouchers. It costs Rs. 299 per month or Rs. 1,999 per year.
+
+----------------------------------------------------
+PRODUCTS
+----------------------------------------------------
+
+Q: Is the product I received authentic?
+A: All products sold directly by our store are 100% authentic and sourced from authorized distributors. If you believe a product is inauthentic, contact support immediately with photos and your order ID.
+
+Q: The product color looks different from the website. Is this a defect?
+A: Minor color variations of up to 10% are expected due to differences in screen settings and photography lighting. This does not qualify as a defect. If the color is significantly different from what was shown, contact support with photos.
+
+Q: How do I know which size to order?
+A: A size guide is available on every clothing and footwear product page. Compare your measurements against the chart rather than using your usual size, as sizing varies by brand.
+
+Q: The item I want is out of stock. Will it come back?
+A: Add the item to your Wishlist. You will receive an email notification as soon as it is restocked.
