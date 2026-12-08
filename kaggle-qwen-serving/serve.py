@@ -148,8 +148,15 @@ def wait_for_server(proc, timeout=45 * 60):
 def start_tunnel() -> str:
     from pyngrok import conf, ngrok
     conf.get_default().auth_token = NGROK_AUTHTOKEN
-    kwargs = {"domain": NGROK_DOMAIN} if NGROK_DOMAIN else {}
-    url = ngrok.connect(addr=str(PORT), proto="http", **kwargs).public_url
+    if not NGROK_DOMAIN:
+        url = ngrok.connect(addr=str(PORT), proto="http").public_url
+    else:
+        # Newer ngrok agents dropped the "domain" field in favour of "url"; older ones only know "domain".
+        try:
+            url = ngrok.connect(addr=str(PORT), proto="http", url=f"https://{NGROK_DOMAIN}").public_url
+        except Exception as e:
+            log(f"ngrok 'url' option rejected ({e}); retrying with 'domain'")
+            url = ngrok.connect(addr=str(PORT), proto="http", domain=NGROK_DOMAIN).public_url
     log(f"Qwen server live: {url}/v1  (model {SERVED_NAME})")
     return url
 
