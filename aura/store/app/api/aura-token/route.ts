@@ -31,8 +31,18 @@ async function backendAddress(): Promise<{ api?: string; ws?: string; online: bo
   try {
     const rows = await client`select value from public.app_setting where key = 'public_backend_url'`;
     const v = rows[0] ? JSON.parse(rows[0].value as string) : null;
-    if (v?.http) return { api: v.http, ws: v.ws, online: true };
+    // The address stays published if the PC shut down without cleaning up; check it really answers.
+    if (v?.http) return { api: v.http, ws: v.ws, online: await reachable(v.http) };
     if (rows[0]) return { online: false };     // published but cleared: the backend PC is off
   } catch { /* table not there yet: fall back to the build settings */ }
   return { api: process.env.NEXT_PUBLIC_AURA_API_URL, ws: process.env.NEXT_PUBLIC_AURA_WS_URL, online: true };
+}
+
+async function reachable(base: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${base}/api/health`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    return r.ok;
+  } catch {
+    return false;
+  }
 }

@@ -82,6 +82,9 @@ export function LiveAdminProvider({ children }: { children: React.ReactNode }) {
       const ws = openAdminSocket("/ws/admin/live");
       wsRef.current = ws;
       ws.onopen = () => setConnected(true);
+      // Tunnels and proxies close sockets that stay quiet for ~100 s; a ping keeps this one open.
+      const ping = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send("ping"); }, 25000);
+      ws.addEventListener("close", () => clearInterval(ping));
       ws.onmessage = (e) => {
         const ev = JSON.parse(e.data);
         if (ev.type === "snapshot") {

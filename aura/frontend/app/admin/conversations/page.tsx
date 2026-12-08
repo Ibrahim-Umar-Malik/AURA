@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { peek, remember } from "@/lib/pageCache";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { listConversationsSummary, downloadCsvExport } from "@/lib/api";
@@ -44,9 +45,12 @@ export default function ConversationsPage() {
   }, [status, page, realOnly]);
 
   async function load() {
-    setLoading(true);
+    const key = `conversations:${status}:${page}:${realOnly}`;
+    const seen = peek<ConvSummaryRow[]>(key);
+    if (seen) setConversations(seen);
+    setLoading(!seen);
     try {
-      const data = await listConversationsSummary(status || undefined, page, 20, realOnly);
+      const data = remember(key, await listConversationsSummary(status || undefined, page, 20, realOnly));
       setConversations(data);
     } catch {
       toast.error("Failed to load conversations");

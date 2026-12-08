@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import text
 
 from app.config import settings
-from app.database import AsyncSessionLocal, store_enabled
+from app.database import AsyncSessionLocal, read_rows, store_enabled
 
 logger = logging.getLogger(__name__)
 
@@ -41,9 +41,7 @@ def store_link(path: str) -> str:
 
 
 async def _rows(sql: str, **params) -> list[dict]:
-    async with AsyncSessionLocal() as db:
-        result = await db.execute(text(sql), params)
-        return [dict(r._mapping) for r in result]
+    return await read_rows(sql, bind=AsyncSessionLocal.kw.get("bind"), **params)      # one round trip (autocommit read)
 
 
 # ---------------------------------------------------------------- customer & orders

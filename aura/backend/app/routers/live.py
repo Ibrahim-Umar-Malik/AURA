@@ -16,7 +16,7 @@ from sqlalchemy import select
 
 from app.auth.deps import require_admin
 from app.auth.jwt_handler import decode_token
-from app.database import AsyncSessionLocal
+from app.database import AsyncSessionLocal, enum_text, read_rows
 from app.models.conversation import Conversation, ConversationStatus, Message, SenderType
 from app.models.user import Admin
 from app.services.frustration_service import get_frustration_tracker
@@ -79,16 +79,15 @@ async def admin_live(websocket: WebSocket):
 
 
 async def _history(conversation_id: str) -> list[dict]:
-    async with AsyncSessionLocal() as db:
-        rows = (await db.execute(
-            select(Message).where(Message.conversationID == conversation_id).order_by(Message.timestamp)
-        )).scalars().all()
+    rows = await read_rows(
+        select(enum_text(Message.senderType).label("senderType"), Message.messageText, Message.messageID, Message.timestamp, Message.audioPath)
+        .where(Message.conversationID == conversation_id).order_by(Message.timestamp))
     return [{
-        "sender": _SENDER.get(m.senderType, "aura"),
-        "text": m.messageText,
-        "messageID": m.messageID,
-        "at": m.timestamp.isoformat() + "Z",
-        "audioUrl": audio_url(m.messageID) if m.audioPath else None,
+        "sender": _SENDER.get(SenderType[m["senderType"]], "aura"),
+        "text": m["messageText"],
+        "messageID": m["messageID"],
+        "at": m["timestamp"].isoformat() + "Z",
+        "audioUrl": audio_url(m["messageID"]) if m["audioPath"] else None,
     } for m in rows]
 
 

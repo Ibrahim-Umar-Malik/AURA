@@ -1,4 +1,6 @@
 """Admin authentication for the REST API: every admin endpoint depends on require_admin."""
+import time
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
@@ -8,6 +10,19 @@ from app.database import AsyncSessionLocal
 from app.models.user import Admin, UserRole
 
 _bearer = HTTPBearer(auto_error=False)
+
+# Every admin request checks the account; remembering it briefly saves a database round trip
+# (~0.5 s to a distant database) on each call. Deactivation takes effect within this window.
+_ADMIN_TTL = 60.0
+_admins: dict[str, tuple[Admin, float]] = {}
+
+
+def forget_admin(username: str | None = None):
+    """Drop cached accounts (after an account changes)."""
+    if username is None:
+        _admins.clear()
+    else:
+        _admins.pop(username, None)
 
 
 async def admin_from_token(token: str | None) -> Admin | None:
@@ -20,8 +35,15 @@ async def admin_from_token(token: str | None) -> Admin | None:
         return None
     if payload.get("type") != "access" or not payload.get("sub"):
         return None
-    async with AsyncSessionLocal() as db:
-        admin = (await db.execute(select(Admin).where(Admin.username == payload["sub"]))).scalar_one_or_none()
+    username = payload["sub"]
+    hit = _admins.get(username)
+    if hit and hit[1] > time.monotonic():
+        admin = hit[0]
+    else:
+        async with AsyncSessionLocal() as db:
+            admin = (await db.execute(select(Admin).where(Admin.username == username))).scalar_one_or_none()
+        if admin:
+            _admins[username] = (admin, time.monotonic() + _ADMIN_TTL)
     return admin if admin and admin.isActive else None
 
 

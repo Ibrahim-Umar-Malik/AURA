@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { peek, remember } from "@/lib/pageCache";
 import toast from "react-hot-toast";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StoreNav from "@/components/admin/StoreNav";
@@ -24,9 +25,10 @@ export default function StoreOverviewPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setData(null);
+    const key = `store:${days}:${realOnly}`;
+    setData(peek<Overview>(key) ?? null);     // last numbers right away; refresh quietly
     getStoreOverview(days, realOnly)
-      .then((d) => { setData(d); setError(null); })
+      .then((d) => { setData(remember(key, d)); setError(null); })
       .catch((e) => {
         const msg = e?.response?.data?.detail ?? "Could not load store analytics";
         setError(msg);

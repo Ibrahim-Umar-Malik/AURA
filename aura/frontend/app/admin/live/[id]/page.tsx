@@ -33,40 +33,78 @@ export default function LiveChatConsole({ params }: { params: Promise<{ id: stri
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ws = openAdminSocket(`/ws/agent/${id}`);
-    wsRef.current = ws;
-    ws.onopen = () => setConnected(true);
-    ws.onclose = (e) => {
-      setConnected(false);
-      if (e.code === 4401) toast.error("Your session expired. Please sign in again.");
-    };
-    ws.onmessage = (e) => {
-      const ev = JSON.parse(e.data);
-      switch (ev.type) {
-        case "init":
-          setMe(ev.agent);
-          setChat(ev.chat);
-          setCustomerLeft(!ev.chat);
-          setMessages(ev.history.map(normalise));
-          break;
-        case "message":
-          setMessages((prev) =>
-            ev.message.messageID && prev.some((m) => m.messageID === ev.message.messageID)
-              ? prev : [...prev, normalise(ev.message)]);
-          break;
-        case "chat":
-          setChat(ev.chat);
-          break;
-        case "customer_left":
-          setCustomerLeft(true);
-          setChat((c) => (c ? { ...c, mode: "ai", agent: null } : c));
-          break;
-        case "error":
-          toast.error(ev.message);
-          break;
+    let closed = false;
+    let retry: ReturnType<typeof setTimeout> | null = null;
+    let ping: ReturnType<typeof setInterval> | null = null;
+
+    // Reconnects by itself (tunnels drop quiet sockets); every (re)connect reloads the full history,
+    // so messages sent while the socket was down still show up.
+    function connect() {
+      const ws = openAdminSocket(`/ws/agent/${id}`);
+      wsRef.current = ws;
+      ws.onopen = () => {
+        setConnected(true);
+        ping = setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ action: "ping" }));
+        }, 25000);
+      };
+      ws.onclose = (e) => {
+        if (ping) clearInterval(ping);
+        if (wsRef.current !== ws) return;
+        setConnected(false);
+        if (e.code === 4401) { toast.error("Your session expired. Please sign in again."); return; }
+        if (!closed) retry = setTimeout(connect, 2000);
+      };
+      ws.onmessage = (e) => {
+        if (wsRef.current !== ws) return;
+        const ev = JSON.parse(e.data);
+        switch (ev.type) {
+          case "init":
+            setMe(ev.agent);
+            setChat(ev.chat);
+            setCustomerLeft(!ev.chat);
+            setMessages(ev.history.map(normalise));
+            break;
+          case "message":
+            setMessages((prev) =>
+              ev.message.messageID && prev.some((m) => m.messageID === ev.message.messageID)
+                ? prev : [...prev, normalise(ev.message)]);
+            break;
+          case "chat":
+            setChat(ev.chat);
+            setCustomerLeft(false);
+            break;
+          case "customer_left":
+            setCustomerLeft(true);
+            setChat((c) => (c ? { ...c, mode: "ai", agent: null } : c));
+            break;
+          case "error":
+            toast.error(ev.message);
+            break;
+        }
+      };
+    }
+
+    // Coming back to a background tab: reconnect at once if the socket died meanwhile.
+    function onVisible() {
+      const ws = wsRef.current;
+      if (document.visibilityState === "visible" && !closed && (!ws || ws.readyState === WebSocket.CLOSED)) {
+        if (retry) clearTimeout(retry);
+        connect();
       }
+    }
+
+    connect();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      closed = true;
+      document.removeEventListener("visibilitychange", onVisible);
+      if (retry) clearTimeout(retry);
+      if (ping) clearInterval(ping);
+      const ws = wsRef.current;
+      wsRef.current = null;
+      ws?.close();
     };
-    return () => ws.close();
   }, [id]);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);

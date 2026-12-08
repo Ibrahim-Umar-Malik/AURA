@@ -3,6 +3,7 @@
 Every analytics endpoint takes real_only=true to exclude seeded demo rows (is_demo), so numbers
 reported as "real" come only from actual visitors.
 """
+import asyncio
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -10,7 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 
 from app.auth.deps import require_admin
-from app.database import AsyncSessionLocal, store_enabled
+from app.database import AsyncSessionLocal, read_rows, store_enabled
 from app.models.user import Admin
 
 router = APIRouter(prefix="/api/store", tags=["Store"], dependencies=[Depends(require_admin)])
@@ -27,8 +28,7 @@ def _need_store():
 
 
 async def _q(sql: str, **p) -> list[dict]:
-    async with AsyncSessionLocal() as db:
-        return [dict(r._mapping) for r in await db.execute(text(sql), p)]
+    return await read_rows(sql, bind=AsyncSessionLocal.kw.get("bind"), **p)     # one round trip (autocommit read)
 
 
 def _demo(alias: str, real_only: bool) -> str:
@@ -45,41 +45,41 @@ async def overview(days: int = Query(30, ge=1, le=365), real_only: bool = False)
     _need_store()
     since = datetime.now(timezone.utc) - timedelta(days=days)
     d = lambda a: _demo(a, real_only)
-    k = (await _q(f"""
+    k = (_q(f"""
         select count(*) as orders,
                coalesce(sum(total) filter (where status <> 'Cancelled'), 0) as revenue,
                count(*) filter (where status = 'Cancelled') as cancelled,
                count(*) filter (where status = 'Delivered') as delivered,
                count(distinct coalesce(customer_id::text, email)) as buyers
-        from store.orders o where placed_at >= :since {d('o')}""", since=since))[0]
-    carts = (await _q(f"""
+        from store.orders o where placed_at >= :since {d('o')}""", since=since))
+    carts = (_q(f"""
         select count(*) filter (where status = 'converted') as converted,
                count(*) filter (where status = 'active' and updated_at < now() - interval '1 hour'
                                 and exists (select 1 from store.cart_items ci where ci.cart_id = c.id)) as abandoned
-        from store.carts c where created_at >= :since {d('c')}""", since=since))[0]
-    funnel = (await _q(f"""
+        from store.carts c where created_at >= :since {d('c')}""", since=since))
+    funnel = (_q(f"""
         select count(distinct visitor_id) filter (where type = 'product_view') as viewed,
                count(distinct visitor_id) filter (where type = 'add_to_cart') as added,
                count(distinct visitor_id) filter (where type = 'checkout_start') as checkout,
                count(distinct visitor_id) filter (where type = 'purchase') as purchased
-        from store.events e where created_at >= :since {d('e')}""", since=since))[0]
-    rets = (await _q(f"""select count(*) as returns, count(*) filter (where source = 'aura_chat') as via_aura
-        from store.returns r where created_at >= :since {d('r')}""", since=since))[0]
-    new_customers = (await _q(f"select count(*) as n from store.customers c where created_at >= :since {d('c')}",
-                              since=since))[0]["n"]
-    by_status = await _q(f"""select status, count(*) as count from store.orders o
+        from store.events e where created_at >= :since {d('e')}""", since=since))
+    rets = (_q(f"""select count(*) as returns, count(*) filter (where source = 'aura_chat') as via_aura
+        from store.returns r where created_at >= :since {d('r')}""", since=since))
+    new_customers = (_q(f"select count(*) as n from store.customers c where created_at >= :since {d('c')}",
+                              since=since))
+    by_status = _q(f"""select status, count(*) as count from store.orders o
         where placed_at >= :since {d('o')} group by status order by count desc""", since=since)
-    daily = await _q(f"""select to_char(date_trunc('day', placed_at at time zone 'Asia/Karachi'), 'YYYY-MM-DD') as date,
+    daily = _q(f"""select to_char(date_trunc('day', placed_at at time zone 'Asia/Karachi'), 'YYYY-MM-DD') as date,
                count(*) as orders, coalesce(sum(total) filter (where status <> 'Cancelled'), 0) as revenue
         from store.orders o where placed_at >= :since {d('o')} group by 1 order by 1""", since=since)
-    top = await _q(f"""select oi.product_name as name, sum(oi.quantity) as units, sum(oi.quantity * oi.unit_price) as revenue
+    top = _q(f"""select oi.product_name as name, sum(oi.quantity) as units, sum(oi.quantity * oi.unit_price) as revenue
         from store.order_items oi join store.orders o on o.id = oi.order_id
         where o.placed_at >= :since and o.status <> 'Cancelled' {d('o')}
         group by oi.product_name order by units desc limit 8""", since=since)
 
     # AURA's part: chats from the store widget and what they did
     conv_demo = ' and not c."isDemo"' if real_only else ""
-    aura = (await _q(f"""
+    aura = (_q(f"""
         select count(*) as chats,
                count(*) filter (where cu."storeCustomerId" is not null) as signed_in_chats,
                count(*) filter (where c."storeActions" like '%order_lookup%') as order_lookups,
@@ -89,13 +89,19 @@ async def overview(days: int = Query(30, ge=1, le=365), real_only: bool = False)
                count(*) filter (where c.status in ('ESCALATED', 'FLAGGED')) as escalated
         from conversation c join customer cu on cu."customerID" = c."customerID"
         where c.source = 'store' and c."startTime" >= :since_naive {conv_demo}""",
-        since_naive=since.replace(tzinfo=None)))[0]
-    assisted = (await _q(f"""
+        since_naive=since.replace(tzinfo=None)))
+    assisted = (_q(f"""
         select count(distinct o.id) as n from store.orders o
         join customer cu on cu."storeCustomerId" = o.customer_id::text
         join conversation c on c."customerID" = cu."customerID" and c.source = 'store'
         where o.placed_at >= :since and c."startTime" between (o.placed_at at time zone 'UTC') - interval '24 hours'
-              and (o.placed_at at time zone 'UTC') {d('o')}""", since=since))[0]["n"]
+              and (o.placed_at at time zone 'UTC') {d('o')}""", since=since))
+
+    # All eleven queries at once: the database can be ~0.5 s away, so never one after another.
+    k, carts, funnel, rets, new_customers, by_status, daily, top, aura, assisted = await asyncio.gather(
+        k, carts, funnel, rets, new_customers, by_status, daily, top, aura, assisted)
+    k, carts, funnel, rets, aura = k[0], carts[0], funnel[0], rets[0], aura[0]
+    new_customers, assisted = new_customers[0]["n"], assisted[0]["n"]
 
     orders, revenue = k["orders"], k["revenue"]
     carts_total = (carts["converted"] or 0) + (carts["abandoned"] or 0)
@@ -130,11 +136,13 @@ async def list_orders(status: str | None = None, q: str | None = None, real_only
         params["q"] = f"%{q.strip()}%"
     if real_only:
         where.append("not o.is_demo")
-    rows = await _q(f"""select o.order_number, o.name, o.email, o.city, o.status, o.total, o.shipping_method, o.placed_at,
+    rows = _q(f"""select o.order_number, o.name, o.email, o.city, o.status, o.total, o.shipping_method, o.placed_at,
                o.is_demo, (select count(*) from store.order_items oi where oi.order_id = o.id) as items
         from store.orders o where {' and '.join(where)} order by o.placed_at desc limit :lim offset :off""", **params)
-    total = (await _q(f"select count(*) as n from store.orders o where {' and '.join(where)}",
-                      **{k: v for k, v in params.items() if k not in ('lim', 'off')}))[0]["n"]
+    total = _q(f"select count(*) as n from store.orders o where {' and '.join(where)}",
+               **{k: v for k, v in params.items() if k not in ('lim', 'off')})
+    rows, total = await asyncio.gather(rows, total)
+    total = total[0]["n"]
     return {"total": total, "orders": [{**r, "placed_at": _iso(r["placed_at"])} for r in rows]}
 
 
@@ -145,9 +153,10 @@ async def order_detail(order_number: str):
     if not rows:
         raise HTTPException(404, "Order not found")
     o = rows[0]
-    items = await _q("select * from store.order_items where order_id = :id order by id", id=o["id"])
-    events = await _q("select status, note, actor, created_at from store.order_events where order_id = :id order by created_at", id=o["id"])
-    returns = await _q("select return_number, order_item_id, reason, method, status, source, created_at from store.returns where order_id = :id", id=o["id"])
+    items, events, returns = await asyncio.gather(
+        _q("select * from store.order_items where order_id = :id order by id", id=o["id"]),
+        _q("select status, note, actor, created_at from store.order_events where order_id = :id order by created_at", id=o["id"]),
+        _q("select return_number, order_item_id, reason, method, status, source, created_at from store.returns where order_id = :id", id=o["id"]))
     return {
         "order": {k: _iso(v) for k, v in o.items() if k not in ("cart_id",)},
         "items": items, "events": [{**e, "created_at": _iso(e["created_at"])} for e in events],

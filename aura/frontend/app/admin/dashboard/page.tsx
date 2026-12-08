@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { peek, remember } from "@/lib/pageCache";
 import toast from "react-hot-toast";
 import { getAnalytics, getAnalyticsDetail, listConversationsSummary, downloadCsvExport, downloadPdfReport } from "@/lib/api";
 import { RealOnlyToggle, useRealOnly } from "@/lib/realOnly";
@@ -25,13 +26,16 @@ export default function DashboardPage() {
   }, [period, realOnly]);
 
   async function loadData() {
-    setLoading(true);
+    const key = `dashboard:${period}:${realOnly}`;
+    const seen = peek<[AnalyticsSummary, AnalyticsDetail, ConvSummaryRow[]]>(key);
+    if (seen) { setSummary(seen[0]); setDetail(seen[1]); setConversations(seen[2]); }
+    setLoading(!seen);       // show the last numbers right away; refresh quietly
     try {
-      const [s, d, c] = await Promise.all([
+      const [s, d, c] = remember(key, await Promise.all([
         getAnalytics(period, realOnly),
         getAnalyticsDetail(period, realOnly),
         listConversationsSummary(undefined, 1, 6, realOnly),
-      ]);
+      ]));
       setSummary(s);
       setDetail(d);
       setConversations(c);

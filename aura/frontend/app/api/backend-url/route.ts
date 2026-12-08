@@ -10,12 +10,25 @@ export async function GET() {
   try {
     const rows = await sql`select value from public.app_setting where key = 'public_backend_url'`;
     const v = rows[0] ? JSON.parse(rows[0].value as string) : null;
-    if (v?.http) return Response.json({ http: v.http, ws: v.ws, online: true, since: v.since ?? null });
+    if (v?.http) {
+      // The address stays published if the PC shut down without cleaning up; check it really answers.
+      const up = await reachable(v.http);
+      return Response.json({ http: v.http, ws: v.ws, online: up, since: v.since ?? null });
+    }
     if (rows[0]) return Response.json({ http: null, ws: null, online: false });
     return Response.json(fallback);
   } catch {
     return Response.json(fallback);
   } finally {
     await sql.end({ timeout: 2 });
+  }
+}
+
+async function reachable(base: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${base}/api/health`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    return r.ok;
+  } catch {
+    return false;
   }
 }

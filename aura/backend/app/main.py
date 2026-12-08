@@ -3,7 +3,7 @@ import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.database import create_all_tables
+from app.database import create_all_tables, keep_alive, warm_pool, IS_SQLITE
 from app.config import settings
 from app.routers import auth, chat, conversations, analytics, knowledge, users, reports, voice, live, store_admin
 from app.routers.settings_router import router as settings_router, apply_saved_settings
@@ -15,11 +15,15 @@ async def lifespan(app: FastAPI):
     await create_all_tables()
     await _seed_defaults()
     await apply_saved_settings()
+    await warm_pool()
+    pinger = None if IS_SQLITE else asyncio.create_task(keep_alive())
     # Background warm-up, one step at a time: two threads importing numpy/torch for the first time
     # at once can leave a module half-initialised ("partially initialized module 'numpy._typing'").
     warmup = asyncio.create_task(_warm_up(os.environ.get("AURA_PRELOAD_PIPELINE") == "1"))
     yield
     warmup.cancel()
+    if pinger:
+        pinger.cancel()
 
 
 async def _warm_up(preload: bool):

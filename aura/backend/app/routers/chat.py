@@ -208,6 +208,8 @@ async def websocket_chat(websocket: WebSocket, session_id: str):
             while True:
                 raw = await websocket.receive_text()
                 data = json.loads(raw)
+                if data.get("type") == "ping":      # keep-alive from the widget (tunnels drop idle sockets)
+                    continue
                 if data.get("type") == "action":
                     if data.get("action") == "return_item":
                         await _return_action(websocket, db, conversation, identity, data, hub)
@@ -228,7 +230,19 @@ async def websocket_chat(websocket: WebSocket, session_id: str):
                 else:
                     user_message = data.get("message", "")
 
-                # Store customer message
+                if voice_turn:
+                    await websocket.send_json({
+                        "type": "transcript",
+                        "message_id": msg_id,
+                        "text": user_message,
+                        "audio_url": voice_service.audio_url(msg_id),
+                    })
+                # Show it to watching admins straight away, before the (possibly distant) database write.
+                await hub.record_message(
+                    conversation.conversationID, "customer", user_message, msg_id,
+                    {"audioUrl": voice_service.audio_url(msg_id) if user_audio_path else None})
+
+                # Store customer message (messageID is set here, so no refresh round trip is needed)
                 msg = Message(
                     messageID=msg_id,
                     conversationID=conversation.conversationID,
@@ -238,18 +252,6 @@ async def websocket_chat(websocket: WebSocket, session_id: str):
                 )
                 db.add(msg)
                 await db.commit()
-                await db.refresh(msg)  # ensures msg.messageID is populated for IntentRecord/SentimentRecord
-
-                if voice_turn:
-                    await websocket.send_json({
-                        "type": "transcript",
-                        "message_id": msg_id,
-                        "text": user_message,
-                        "audio_url": voice_service.audio_url(msg_id),
-                    })
-                await hub.record_message(
-                    conversation.conversationID, "customer", user_message, msg_id,
-                    {"audioUrl": voice_service.audio_url(msg_id) if user_audio_path else None})
 
                 # A human agent has taken over: AURA stays silent, the agent replies.
                 if hub.is_human_mode(conversation.conversationID):
@@ -287,6 +289,8 @@ async def websocket_chat(websocket: WebSocket, session_id: str):
                     result_payload["message_id"] = bot_id
                     result_payload["audio_pending"] = speak  # spoken reply follows as an "audio" event
                 await websocket.send_json(result_payload)
+                if bot_text:      # live view first; the database write follows
+                    await hub.record_message(conversation.conversationID, "aura", bot_text, bot_id)
 
                 if pipeline and isinstance(result_payload, dict):
                     # Persist intent record linked to the customer message
@@ -341,8 +345,6 @@ async def websocket_chat(websocket: WebSocket, session_id: str):
                     await db.commit()
                 if frustration:
                     await hub.update_frustration(conversation.conversationID, frustration, alert)
-                if bot_msg:
-                    await hub.record_message(conversation.conversationID, "aura", bot_text, bot_id)
 
                 # Speech-to-Speech: speak the reply after the text is already on screen
                 if speak and bot_msg:

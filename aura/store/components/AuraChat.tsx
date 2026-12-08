@@ -7,8 +7,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { blobToBase64, useVoiceRecorder } from "@/lib/useVoiceRecorder";
 
 const WS_BASE = process.env.NEXT_PUBLIC_AURA_WS_URL ?? "ws://localhost:8001";
+const API_BASE = process.env.NEXT_PUBLIC_AURA_API_URL ?? "http://localhost:8001";
+type VoiceMode = "stt" | "sts";     // speech to text, or speech to speech (AURA replies aloud too)
 const RETURN_REASONS = ["Wrong size", "Damaged or defective", "Not as described", "Wrong item received", "Incomplete order"];
 
 interface OrderCard { kind: "order"; orderNumber: string; status: string; placedAt: string; total: string; items: string[]; tracking?: string | null; url: string }
@@ -20,6 +23,7 @@ interface Action { kind: "return_item"; orderNumber: string; itemId: number; lab
 interface Msg {
   id: string; role: "user" | "aura" | "agent" | "system"; text: string;
   cards?: Card[]; actions?: Action[]; agent?: string; limited?: boolean;
+  serverId?: string; audioUrl?: string; audioPending?: boolean; autoplay?: boolean; transcribing?: boolean;
 }
 
 const SUGGESTIONS = ["Where is my order?", "Do you have the hoodie in M?", "How do returns work?", "I want to return an item"];
@@ -34,8 +38,31 @@ export default function AuraChat() {
   const [returnFor, setReturnFor] = useState<Action | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const apiRef = useRef(API_BASE);
 
-  const push = useCallback((m: Omit<Msg, "id">) => setMsgs((p) => [...p, { ...m, id: `${Date.now()}-${Math.random()}` }]), []);
+  // Voice (ElevenLabs on the AURA server): shown only when the server has voice switched on.
+  const recorder = useVoiceRecorder();
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceMode, setVoiceMode] = useState<VoiceMode | null>(null);
+  const [askMode, setAskMode] = useState(false);
+  const pendingVoice = useRef<string | null>(null);
+  const agentRef = useRef<string | null>(null);
+
+  const push = useCallback((m: Omit<Msg, "id">) => {
+    const id = `${Date.now()}-${Math.random()}`;
+    setMsgs((p) => [...p, { ...m, id }]);
+    return id;
+  }, []);
+  const patch = useCallback((match: (m: Msg) => boolean, changes: Partial<Msg>) =>
+    setMsgs((p) => p.map((m) => (match(m) ? { ...m, ...changes } : m))), []);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("aw_aura_voice");
+      if (saved === "stt" || saved === "sts") setVoiceMode(saved);
+    } catch { /* storage blocked */ }
+  }, []);
+  useEffect(() => { agentRef.current = agent; }, [agent]);
 
   const connect = useCallback(async () => {
     setStatus("connecting");
@@ -47,14 +74,26 @@ export default function AuraChat() {
       const d = await r.json();
       ({ token, name } = d);
       wsBase = d.ws || WS_BASE;
+      apiRef.current = d.api || API_BASE;
       online = d.online !== false;
     } catch { /* AURA still works as a guest */ }
     if (!online) { setStatus("offline"); return; }
+    fetch(`${apiRef.current}/api/voice/status`).then((r) => r.json())
+      .then((v) => setVoiceOn(!!v.enabled)).catch(() => setVoiceOn(false));
     const q = new URLSearchParams({ token, name: name || "Guest", source: "store" });
     const ws = new WebSocket(`${wsBase}/ws/chat/${sid}?${q}`);
     wsRef.current = ws;
-    ws.onopen = () => { if (wsRef.current === ws) setStatus("online"); };
-    ws.onclose = () => { if (wsRef.current === ws) { setStatus("offline"); setTyping(false); } };
+    // Tunnels close sockets that stay quiet for ~100 s, so the widget pings while it is open.
+    let ping: ReturnType<typeof setInterval> | null = null;
+    ws.onopen = () => {
+      if (wsRef.current !== ws) return;
+      setStatus("online");
+      ping = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" })); }, 25000);
+    };
+    ws.onclose = () => {
+      if (ping) clearInterval(ping);
+      if (wsRef.current === ws) { setStatus("offline"); setTyping(false); }
+    };
     ws.onerror = () => { if (wsRef.current === ws) setStatus("offline"); };
     ws.onmessage = (e) => {
       if (wsRef.current !== ws) return;
@@ -83,11 +122,31 @@ export default function AuraChat() {
           setTyping(false);
           push({ role: "aura", text: d.message, cards: d.cards });
           return;
-        case "transcript": case "audio": case "audio_error": case "voice_error":
+        case "transcript": {          // our voice note, now as text (AURA is still thinking)
+          const local = pendingVoice.current;
+          pendingVoice.current = null;
+          patch((m) => m.id === local, { text: d.text, transcribing: false, serverId: d.message_id });
+          return;
+        }
+        case "voice_error": {
+          const local = pendingVoice.current;
+          pendingVoice.current = null;
+          setMsgs((p) => p.filter((m) => m.id !== local));
+          setTyping(false);
+          push({ role: "system", text: d.message ?? "That voice message didn't go through. Please try again." });
+          return;
+        }
+        case "audio":                  // AURA's spoken reply is ready
+          patch((m) => m.serverId === d.message_id,
+            { audioUrl: `${apiRef.current}${d.audio_url}`, audioPending: false, autoplay: true });
+          return;
+        case "audio_error":
+          patch((m) => m.serverId === d.message_id, { audioPending: false });
           return;
       }
       setTyping(false);
-      push({ role: "aura", text: d.message ?? "", cards: d.cards, actions: d.actions, limited: d.simulated === true });
+      push({ role: "aura", text: d.message ?? "", cards: d.cards, actions: d.actions, limited: d.simulated === true,
+             serverId: d.message_id, audioPending: d.audio_pending === true });
     };
   }, [push]);
 
@@ -103,6 +162,41 @@ export default function AuraChat() {
     ws.send(JSON.stringify({ message: t }));
     setInput("");
     if (!agent) setTyping(true);
+  }
+
+  // ---------------------------------------------------------------- voice
+  function chooseMode(mode: VoiceMode) {
+    setVoiceMode(mode);
+    setAskMode(false);
+    try { localStorage.setItem("aw_aura_voice", mode); } catch { /* storage blocked */ }
+    void startRecording();     // the mic tap that opened the choice meant "record"
+  }
+
+  async function startRecording() {
+    try {
+      await recorder.start();
+    } catch {
+      push({ role: "system", text: "Microphone access is blocked. Allow it in your browser to send voice messages." });
+    }
+  }
+
+  function micClick() {
+    if (recorder.recording) { void sendRecording(); return; }
+    if (!voiceMode) { setAskMode(true); return; }
+    void startRecording();
+  }
+
+  async function sendRecording() {
+    const blob = await recorder.stop();
+    const ws = wsRef.current;
+    if (!blob || !ws || ws.readyState !== WebSocket.OPEN) return;
+    if (blob.size < 2000) { push({ role: "system", text: "That was too short. Hold on a little longer." }); return; }
+    pendingVoice.current = push({ role: "user", text: "Transcribing…", transcribing: true, audioUrl: URL.createObjectURL(blob) });
+    if (!agentRef.current) setTyping(true);
+    ws.send(JSON.stringify({
+      type: "voice", audio: await blobToBase64(blob), mime: blob.type || "audio/webm",
+      reply_mode: voiceMode === "sts" ? "voice" : "text",
+    }));
   }
 
   function submitReturn(a: Action, reason: string, method: string) {
@@ -155,14 +249,57 @@ export default function AuraChat() {
               {SUGGESTIONS.map((s) => <button key={s} onClick={() => send(s)} className="text-xs border border-line rounded-full px-3 py-1.5 hover:border-ink">{s}</button>)}
             </div>
           )}
+          {askMode && (
+            <div className="px-3 pt-3 bg-white border-t border-line text-xs space-y-2">
+              <p className="font-semibold text-ink">How should AURA reply to your voice messages?</p>
+              <div className="grid grid-cols-2 gap-2">
+                <button onClick={() => chooseMode("stt")} className="border border-line rounded-lg p-2 text-left hover:border-ink">
+                  <span className="block font-semibold">Text reply</span><span className="text-muted">You talk, AURA writes back</span>
+                </button>
+                <button onClick={() => chooseMode("sts")} className="border border-line rounded-lg p-2 text-left hover:border-ink">
+                  <span className="block font-semibold">Voice reply</span><span className="text-muted">AURA speaks the answer too</span>
+                </button>
+              </div>
+              <button onClick={() => setAskMode(false)} className="text-muted underline">Cancel</button>
+            </div>
+          )}
+          {voiceOn && voiceMode && status === "online" && !recorder.recording && (
+            <div className="px-3 pt-2 bg-white text-[11px] text-muted flex justify-between border-t border-line">
+              <span>Voice replies: {voiceMode === "sts" ? "spoken + text" : "text only"}</span>
+              <button onClick={() => { setVoiceMode(voiceMode === "sts" ? "stt" : "sts"); try { localStorage.setItem("aw_aura_voice", voiceMode === "sts" ? "stt" : "sts"); } catch {} }}
+                className="underline">switch to {voiceMode === "sts" ? "text only" : "spoken"}</button>
+            </div>
+          )}
           <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="p-3 bg-white flex gap-2 border-t border-line">
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={status === "offline" ? "AURA is offline" : "Type your message…"}
-              disabled={status !== "online"} className="flex-1 h-11 px-3 border border-line rounded-full text-sm focus:outline-none focus:border-ink disabled:bg-mist" aria-label="Message" />
+            {recorder.recording ? (
+              <div className="flex-1 h-11 px-3 border border-sale rounded-full text-sm flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-sale animate-pulse" />
+                <span>Recording… {Math.floor(recorder.seconds / 60)}:{String(recorder.seconds % 60).padStart(2, "0")}</span>
+                <button type="button" onClick={recorder.cancel} className="ml-auto text-xs text-muted underline">Cancel</button>
+              </div>
+            ) : (
+              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={status === "offline" ? "AURA is offline" : "Type your message…"}
+                disabled={status !== "online"} className="flex-1 min-w-0 h-11 px-3 border border-line rounded-full text-sm focus:outline-none focus:border-ink disabled:bg-mist" aria-label="Message" />
+            )}
             {status === "offline"
               ? <button type="button" onClick={() => void connect()} className="px-4 h-11 rounded-full bg-ink text-white text-xs font-semibold">Retry</button>
-              : <button disabled={!input.trim() || status !== "online"} className="w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center disabled:opacity-40" aria-label="Send">
-                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
-                </button>}
+              : <>
+                  {voiceOn && recorder.supported && (
+                    <button type="button" onClick={micClick} disabled={status !== "online"}
+                      aria-label={recorder.recording ? "Send voice message" : "Record a voice message"}
+                      title={recorder.recording ? "Send voice message" : "Voice message"}
+                      className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center disabled:opacity-40 ${recorder.recording ? "bg-sale text-white" : "border border-line text-ink hover:border-ink"}`}>
+                      {recorder.recording
+                        ? <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+                        : <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" /></svg>}
+                    </button>
+                  )}
+                  {!recorder.recording && (
+                    <button disabled={!input.trim() || status !== "online"} className="w-11 h-11 shrink-0 rounded-full bg-accent text-white flex items-center justify-center disabled:opacity-40" aria-label="Send">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+                    </button>
+                  )}
+                </>}
           </form>
           <p className="text-[10px] text-muted text-center pb-2 bg-white">Chats are stored to improve support · <Link href="/help/privacy" className="underline">Privacy</Link></p>
         </div>
@@ -178,12 +315,14 @@ function Bubble({ m, onReturn }: { m: Msg; onReturn: (a: Action) => void }) {
     <div className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
       {m.role === "agent" && <p className="text-[10px] text-muted mb-0.5 ml-1">{m.agent} · Support team</p>}
       <div className={`max-w-[85%] px-3.5 py-2.5 text-sm rounded-2xl ${mine ? "bg-ink text-white rounded-br-sm" : m.role === "agent" ? "bg-purple-50 border border-purple-100 rounded-bl-sm" : "bg-white rounded-bl-sm shadow-sm"}`}>
-        {mine || m.role === "agent" ? <span className="whitespace-pre-line">{m.text}</span> : (
+        {mine || m.role === "agent" ? <span className={`whitespace-pre-line ${m.transcribing ? "italic opacity-70" : ""}`}>{m.text}</span> : (
           <div className="[&_p]:mb-1.5 [&_p:last-child]:mb-0 [&_ol]:list-decimal [&_ol]:pl-4 [&_ul]:list-disc [&_ul]:pl-4 [&_strong]:font-semibold [&_a]:underline">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown>
           </div>
         )}
       </div>
+      {m.audioUrl && <audio controls autoPlay={m.autoplay} preload="none" src={m.audioUrl} className="mt-1 h-8 w-56 max-w-[85%]" />}
+      {m.audioPending && <p className="text-[10px] text-muted mt-1 ml-1">Preparing the spoken reply…</p>}
       {m.cards?.map((c, i) => <CardView key={i} c={c} />)}
       {m.actions && m.actions.length > 0 && (
         <div className="mt-1.5 flex flex-col gap-1.5 w-[85%]">
