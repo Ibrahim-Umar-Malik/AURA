@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     # Browser origins allowed to call the API (comma-separated), e.g. the Vercel admin + store URLs.
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://localhost:3002"
+    CORS_ORIGIN_REGEX: str = ""   # e.g. https://.*\.vercel\.app to allow Vercel deployments and previews
 
     # AURA Wear store link: shared secret that signs the chat widget's customer token
     # (must equal AURA_LINK_SECRET in the store), and the store's public URL for links in chat.

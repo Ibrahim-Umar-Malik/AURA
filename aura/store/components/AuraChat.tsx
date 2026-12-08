@@ -41,13 +41,17 @@ export default function AuraChat() {
     setStatus("connecting");
     let sid = localStorage.getItem("aw_aura_sid");
     if (!sid) { sid = crypto.randomUUID(); localStorage.setItem("aw_aura_sid", sid); }
-    let token = "", name = "";
+    let token = "", name = "", wsBase = WS_BASE, online = true;
     try {
       const r = await fetch("/api/aura-token", { cache: "no-store" });
-      ({ token, name } = await r.json());
+      const d = await r.json();
+      ({ token, name } = d);
+      wsBase = d.ws || WS_BASE;
+      online = d.online !== false;
     } catch { /* AURA still works as a guest */ }
+    if (!online) { setStatus("offline"); return; }
     const q = new URLSearchParams({ token, name: name || "Guest", source: "store" });
-    const ws = new WebSocket(`${WS_BASE}/ws/chat/${sid}?${q}`);
+    const ws = new WebSocket(`${wsBase}/ws/chat/${sid}?${q}`);
     wsRef.current = ws;
     ws.onopen = () => { if (wsRef.current === ws) setStatus("online"); };
     ws.onclose = () => { if (wsRef.current === ws) { setStatus("offline"); setTyping(false); } };

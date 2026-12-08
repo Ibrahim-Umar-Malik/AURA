@@ -53,6 +53,16 @@
         "3002"
       ],
       "port": 3002
+    },
+    {
+      "name": "aura-public-backend",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-u",
+        "scripts/run_public_backend.py"
+      ],
+      "port": 8001,
+      "autoPort": false
     }
   ]
 }
